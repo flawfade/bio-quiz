@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生物化学客观题刷题 · 杨荣武《生物化学原理》</title>
+<style>
+  :root{
+    --paper:#f6f5f0;
+    --card:#ffffff;
+    --ink:#1c2b26;
+    --ink-2:#3d4f48;
+    --muted:#6d7d76;
+    --line:#e4e1d7;
+    --line-2:#eef0ea;
+    --jade:#17614f;
+    --jade-2:#2a8a70;
+    --jade-soft:#e8f1ec;
+    --ok:#1f7a54;
+    --ok-bg:#e9f4ee;
+    --no:#b3423a;
+    --no-bg:#fbeceb;
+    --shadow:0 1px 2px rgba(20,40,35,.05), 0 8px 24px -18px rgba(20,40,35,.35);
+    --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.75;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  button{font:inherit;color:inherit}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px clamp(14px,3vw,28px);min-height:60px;
+    background:rgba(246,245,240,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .brand h1{
+    margin:0;font-family:var(--serif);font-size:19px;font-weight:700;
+    letter-spacing:.02em;white-space:nowrap;
+  }
+  .brand span{font-size:12px;color:var(--muted);white-space:nowrap}
+  .topbar .spacer{flex:1 1 auto}
+  .mini-stats{display:flex;gap:18px;align-items:center}
+  .mini{text-align:right;line-height:1.2}
+  .mini b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+  .mini i{font-style:normal;font-size:11px;color:var(--muted);letter-spacing:.06em}
+
+  .tabs{display:flex;gap:4px;background:#eaeae2;padding:3px;border-radius:10px}
+  .tab{
+    border:0;background:none;padding:6px 14px;border-radius:8px;
+    font-size:13.5px;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .tab:hover{color:var(--jade)}
+  .tab.on{background:var(--card);color:var(--jade);font-weight:600;box-shadow:0 1px 3px rgba(20,40,35,.08)}
+
+  /* ---------- 布局 ---------- */
+  .layout{display:grid;grid-template-columns:262px minmax(0,1fr);align-items:start}
+  .side{
+    position:sticky;top:61px;height:calc(100vh - 61px);
+    overflow-y:auto;padding:18px 12px 40px 18px;
+    border-right:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  .side::-webkit-scrollbar{width:8px}
+  .side::-webkit-scrollbar-thumb{background:#d9dcd4;border-radius:8px}
+  .main{padding:26px clamp(16px,3vw,44px) 90px;min-width:0}
+  .panel{max-width:960px;margin:0 auto}
+
+  /* ---------- 侧栏 ---------- */
+  .side-title{
+    font-size:11px;letter-spacing:.14em;color:var(--muted);
+    margin:0 0 8px;padding-left:10px;text-transform:uppercase;
+  }
+  .allbtn{
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    width:100%;border:1px solid var(--line);background:var(--card);
+    padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14px;
+    margin-bottom:14px;transition:.15s;
+  }
+  .allbtn:hover{border-color:#b9cdc3}
+  .allbtn.on{background:var(--jade);border-color:var(--jade);color:#fff}
+  .allbtn em{font-style:normal;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+  .allbtn.real{border-color:#e8dcc2;background:#fffdf6}
+  .allbtn.real:hover{border-color:#c8a866}
+  .allbtn.real.on{background:#8a5410;border-color:#8a5410;color:#fff}
+  .allbtn.real.on em{color:rgba(255,255,255,.8)}
+
+  .part{margin:16px 0 4px;padding-left:10px;font-size:11.5px;font-weight:700;color:var(--jade);letter-spacing:.04em}
+  .part:first-of-type{margin-top:4px}
+  .ch{
+    display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;
+    border:0;background:none;padding:6px 10px;border-radius:8px;cursor:pointer;
+    font-size:13px;color:var(--ink-2);line-height:1.5;transition:.13s;
+  }
+  .ch:hover{background:#ecefe9;color:var(--jade)}
+  .ch.on{background:var(--jade);color:#fff}
+  .ch.on .n{color:rgba(255,255,255,.75)}
+  .ch .n{flex:0 0 auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .ch .t{flex:1 1 auto;min-width:0}
+  .ch .c{flex:0 0 auto;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
+  .ch.done .c{opacity:1;color:var(--jade-2);font-weight:600}
+  .ch.on.done .c{color:#bde5d6}
+
+  .schlist{display:flex;flex-direction:column;gap:1px;margin:5px 0 2px}
+  .schlist .part{margin:6px 0 2px}
+  .sch{
+    display:flex;align-items:baseline;gap:7px;width:100%;text-align:left;
+    border:0;background:none;padding:6px 10px;border-radius:8px;cursor:pointer;
+    font-size:13px;color:var(--ink-2);line-height:1.5;transition:.13s;
+  }
+  .sch:hover{background:#ecefe9;color:#8a5410}
+  .sch.on{background:#8a5410;color:#fff}
+  .sch.on .c{color:rgba(255,255,255,.8)}
+  .sch .t{flex:1 1 auto;min-width:0}
+  .sch .c{flex:0 0 auto;font-size:11px;opacity:.6;font-variant-numeric:tabular-nums}
+  .sch.done .c{opacity:1;color:#8a5410;font-weight:600}
+  .sch.on.done .c{color:#f2dcb6}
+
+  .side-foot{margin-top:22px;padding:0 8px 0 10px;font-size:11.5px;color:var(--muted);line-height:1.9}
+  .linkbtn{
+    border:0;background:none;padding:0;color:var(--muted);font-size:11.5px;
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer;
+  }
+  .linkbtn:hover{color:var(--no)}
+
+  /* ---------- 练习区 ---------- */
+  .bar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-bottom:14px;font-size:12.5px;color:var(--muted);
+  }
+  .bar .chip{
+    background:var(--jade-soft);color:var(--jade);padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;
+  }
+  .bar .spacer{flex:1}
+  .progress{height:5px;background:#e7e8e1;border-radius:99px;overflow:hidden;margin-bottom:20px}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--jade-2));border-radius:99px;transition:width .3s ease}
+
+  .qcard{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:clamp(18px,3vw,32px);box-shadow:var(--shadow);
+  }
+  .qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+  .qno{font-family:var(--serif);font-size:13px;color:var(--jade);font-weight:700;letter-spacing:.04em}
+  .qtag{font-size:11.5px;color:var(--muted);background:#f3f4ee;border-radius:6px;padding:2px 8px}
+  .qtag.real{color:#8a5410;background:#fbf0da;font-weight:600;letter-spacing:.02em}
+  .qtext{
+    font-family:var(--serif);font-size:clamp(17px,2vw,19px);line-height:1.85;
+    font-weight:600;margin:0 0 20px;letter-spacing:.01em;
+  }
+  .opts{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+  .opt{
+    display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+    background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:11px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s;
+  }
+  .opt:hover:not(:disabled){border-color:#b3cabe;background:#fafcfb;transform:translateX(2px)}
+  .opt .badge{
+    flex:0 0 25px;height:25px;margin-top:1px;border-radius:50%;
+    background:#f0f2ec;display:grid;place-items:center;
+    font-size:12.5px;font-weight:700;color:#5c6c65;transition:.15s;
+  }
+  .opt .txt{flex:1;min-width:0;font-size:14.5px;line-height:1.7}
+  .opt:disabled{cursor:default}
+  .opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+  .opt.correct .badge{background:var(--ok);color:#fff}
+  .opt.wrong{border-color:var(--no);background:var(--no-bg)}
+  .opt.wrong .badge{background:var(--no);color:#fff}
+  .opt.mute{opacity:.5}
+
+  .explain{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+    animation:rise .26s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  .verdict{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .verdict.ok{background:var(--ok-bg);color:var(--ok)}
+  .verdict.no{background:var(--no-bg);color:var(--no)}
+  .explain p{margin:0 0 8px;font-size:14px;color:var(--ink-2);line-height:1.85}
+  .explain p:last-child{margin-bottom:0}
+  .explain b{color:var(--ink)}
+  .ansline{font-variant-numeric:tabular-nums}
+
+  .qnav{display:flex;align-items:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);background:var(--card);border-radius:10px;
+    padding:8px 16px;font-size:13.5px;cursor:pointer;transition:.15s;color:var(--ink-2);
+  }
+  .btn:hover:not(:disabled){border-color:var(--jade);color:var(--jade)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn.primary{background:var(--jade);border-color:var(--jade);color:#fff}
+  .btn.primary:hover{background:#12503f;color:#fff}
+  .btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+  .btn.ghost:hover{color:var(--jade);border-color:transparent}
+  .btn.danger{border-color:#e6cfcc;color:var(--no);background:#fff}
+  .btn.danger:hover{background:var(--no-bg);border-color:var(--no)}
+  .qnav .spacer{flex:1}
+
+  /* ---------- 答题卡 ---------- */
+  .sheet{
+    margin-top:28px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:16px 18px 20px;
+  }
+  .sheet h3{
+    margin:0 0 12px;font-size:12px;letter-spacing:.1em;color:var(--muted);
+    font-weight:600;text-transform:uppercase;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px}
+  .sq{
+    border:1px solid var(--line);background:#fbfbf8;border-radius:7px;
+    height:30px;font-size:12px;cursor:pointer;color:var(--muted);
+    font-variant-numeric:tabular-nums;transition:.13s;
+  }
+  .sq:hover{border-color:var(--jade);color:var(--jade)}
+  .sq.ok{background:var(--ok-bg);border-color:#bfdccd;color:var(--ok);font-weight:600}
+  .sq.no{background:var(--no-bg);border-color:#eccdc9;color:var(--no);font-weight:600}
+  .sq.cur{outline:2px solid var(--jade);outline-offset:1px}
+
+  /* ---------- 错题本 ---------- */
+  .empty{
+    background:var(--card);border:1px dashed var(--line);border-radius:16px;
+    padding:56px 24px;text-align:center;color:var(--muted);
+  }
+  .empty .big{font-family:var(--serif);font-size:18px;color:var(--ink-2);margin-bottom:6px;font-weight:600}
+  .wcard{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px;margin-bottom:12px;
+  }
+  .wcard .qtext{font-size:16px;margin-bottom:12px}
+  .wmeta{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .wrow{font-size:13.5px;margin:4px 0}
+  .wrow .lab{color:var(--muted);margin-right:6px}
+  .wrow.mine{color:var(--no)}
+  .wrow.right{color:var(--ok)}
+  .wexp{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.8;border-left:2px solid var(--jade-soft);padding-left:12px}
+  .wfoot{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+  /* ---------- 统计 ---------- */
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:26px}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  }
+  .stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+  .stat i{font-style:normal;font-size:12px;color:var(--muted);letter-spacing:.04em}
+  .sectitle{
+    font-family:var(--serif);font-size:16px;font-weight:700;margin:26px 0 12px;
+    padding-bottom:6px;border-bottom:1px solid var(--line);
+  }
+  .srow{display:grid;grid-template-columns:1fr 92px 120px;gap:12px;align-items:center;padding:5px 0;font-size:13px}
+  .srow .nm{color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .srow .nm em{font-style:normal;color:var(--muted);font-size:11.5px;margin-right:5px}
+  .srow .vv{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+  .track{height:6px;background:#eceee7;border-radius:99px;overflow:hidden}
+  .track > i{display:block;height:100%;background:var(--jade-2);border-radius:99px}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,14px);
+    background:#1c2b26;color:#fff;font-size:13px;padding:9px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .hint{font-size:12px;color:var(--muted);margin-top:14px}
+  .kbd{
+    display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;
+    padding:0 5px;font-size:11px;background:#fff;color:var(--ink-2);margin:0 1px;
+  }
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .side{
+      position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
+      padding:14px 14px 18px;max-height:none;
+    }
+    .side .chlist{max-height:220px;overflow-y:auto;padding-right:4px}
+    .main{padding:20px 14px 70px}
+    .mini-stats{display:none}
+    .srow{grid-template-columns:1fr 78px 90px}
+  }
+  @media (max-width:520px){
+    .brand span{display:none}
+    .tab{padding:6px 10px;font-size:12.5px}
+    .srow{grid-template-columns:1fr 72px;grid-template-areas:"a b" "c c"}
+    .srow .track{grid-area:c}
+    .srow .vv{grid-area:b}
+    .srow .nm{grid-area:a}
+  }
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .topbar,.side,.qnav,.sheet,.toast,.hint{display:none!important}
+    .layout{display:block}
+    .main{padding:0}
+    .qcard{box-shadow:none;border:0;padding:0 0 18px;break-inside:avoid;page-break-after:always}
+    .opt{border:1px solid #ccc}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>生物化学客观题刷题</h1>
+    <span>杨荣武《生物化学原理》（第3版）· 44 章 · 含 985/211 院校真题</span>
+  </div>
+  <div class="spacer"></div>
+  <div class="mini-stats" id="miniStats"></div>
+  <nav class="tabs" aria-label="视图切换">
+    <button class="tab on" data-view="practice">练习</button>
+    <button class="tab" data-view="wrong">错题本</button>
+    <button class="tab" data-view="stats">统计</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="side">
+    <p class="side-title">章节</p>
+    <button class="allbtn on" id="allBtn">全部章节 <em id="allCount"></em></button>
+    <button class="allbtn real" id="realBtn">名校真题 <em id="realCount"></em></button>
+    <div class="schlist" id="schList"></div>
+    <div class="chlist" id="chList"></div>
+    <div class="side-foot">
+      <div>题库共 <b id="footTotal">0</b> 道单选题</div>
+      <div>真题按院校、年份标注</div>
+      <div>章节依第3版编排</div>
+      <div style="margin-top:6px"><button class="linkbtn" id="resetBtn">清空全部答题记录</button></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="panel" id="panel"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============ 章节元数据（杨荣武《生物化学原理》第3版） ============ */
+var PARTS = [
+  {name:"第一篇 结构生物化学", from:1,  to:17},
+  {name:"第二篇 代谢生物化学", from:18, to:32},
+  {name:"第三篇 分子生物学",   from:33, to:44}
+];
+
+var CHAPTERS = [
+  {n:1,  t:"氨基酸"},
+  {n:2,  t:"蛋白质的结构"},
+  {n:3,  t:"蛋白质的功能及其与结构之间的关系"},
+  {n:4,  t:"蛋白质的理化性质、分类及研究方法"},
+  {n:5,  t:"核苷酸"},
+  {n:6,  t:"核酸的结构与功能"},
+  {n:7,  t:"核酸的理化性质及研究方法"},
+  {n:8,  t:"酶学概论"},
+  {n:9,  t:"酶动力学"},
+  {n:10, t:"酶的催化机制"},
+  {n:11, t:"核酶"},
+  {n:12, t:"酶活性的调节"},
+  {n:13, t:"酶的应用及研究方法"},
+  {n:14, t:"维生素与辅酶"},
+  {n:15, t:"糖类"},
+  {n:16, t:"脂质与生物膜"},
+  {n:17, t:"激素及其受体介导的信号转导"},
+  {n:18, t:"代谢总论"},
+  {n:19, t:"生物能学"},
+  {n:20, t:"生物氧化"},
+  {n:21, t:"生物大分子的消化和吸收"},
+  {n:22, t:"糖酵解"},
+  {n:23, t:"三羧酸循环"},
+  {n:24, t:"磷酸戊糖途径"},
+  {n:25, t:"糖异生"},
+  {n:26, t:"光合作用"},
+  {n:27, t:"糖原代谢"},
+  {n:28, t:"脂肪、磷脂和糖脂的代谢"},
+  {n:29, t:"脂肪酸代谢"},
+  {n:30, t:"胆固醇代谢"},
+  {n:31, t:"氨基酸代谢"},
+  {n:32, t:"核苷酸代谢"},
+  {n:33, t:"DNA复制"},
+  {n:34, t:"DNA的损伤、修复和突变"},
+  {n:35, t:"DNA重组"},
+  {n:36, t:"DNA转录"},
+  {n:37, t:"转录后加工"},
+  {n:38, t:"基因组RNA的复制"},
+  {n:39, t:"蛋白质的生物合成及其在细胞内的降解"},
+  {n:40, t:"蛋白质的翻译后加工及其定向和分拣"},
+  {n:41, t:"再次程序化的遗传解码和翻译暂停"},
+  {n:42, t:"原核生物的基因表达调控"},
+  {n:43, t:"真核生物的基因表达调控"},
+  {n:44, t:"重组DNA技术"}
+];
+
+/* ============ 题库：{ch 章, q 题干, o 四个选项, a 正确项下标, e 解析} ============ */
+var QUESTIONS = [
+  /* ---- 第1章 氨基酸 ---- */
+  {ch:1,q:"组成蛋白质的 20 种标准氨基酸中，侧链含咪唑基、在生理 pH 附近可作为质子供体或受体参与催化的是",o:["精氨酸","组氨酸","赖氨酸","色氨酸"],a:1,e:"组氨酸的侧链为咪唑基，pKa 约 6.0，接近生理 pH，极易发生质子化与去质子化，常构成酶活性中心的催化基团，如丝氨酸蛋白酶的催化三联体。"},
+  {ch:1,q:"下列氨基酸中，α-碳原子不具手性的是",o:["甘氨酸","丙氨酸","缬氨酸","苏氨酸"],a:0,e:"甘氨酸的侧链只有一个氢原子，α-碳上连有两个相同的氢，不具手性，是唯一没有手性的蛋白质氨基酸。"},
+  {ch:1,q:"在 pH 7.0 的缓冲液中做纸电泳，天冬氨酸与赖氨酸的移动方向是",o:["天冬氨酸向阴极，赖氨酸向阳极","天冬氨酸向阳极，赖氨酸向阴极","两者均不移动","两者均向阳极移动"],a:1,e:"pH 7.0 时天冬氨酸（pI 约 2.98）净带负电荷，向阳极移动；赖氨酸（pI 约 9.74）净带正电荷，向阴极移动。"},
+  {ch:1,q:"氨基酸与茚三酮反应生成黄色产物的是",o:["脯氨酸","精氨酸","组氨酸","苯丙氨酸"],a:0,e:"多数氨基酸与茚三酮生成蓝紫色（Ruhemann 紫），脯氨酸和羟脯氨酸因是仲胺，生成黄色产物。"},
+  {ch:1,q:"下列属于非蛋白质氨基酸的是",o:["鸟氨酸","半胱氨酸","酪氨酸","甲硫氨酸"],a:0,e:"鸟氨酸是尿素循环的中间产物，不参与蛋白质合成；半胱氨酸、酪氨酸、甲硫氨酸均为标准蛋白质氨基酸。"},
+
+  /* ---- 第2章 蛋白质的结构 ---- */
+  {ch:2,q:"维持蛋白质二级结构的主要作用力是",o:["肽键","氢键","二硫键","疏水作用"],a:1,e:"α 螺旋、β 折叠等二级结构主要靠主链酰胺基与羰基之间形成的氢键维持；肽键是共价键，决定一级结构的连接；疏水作用主要维持三级结构。"},
+  {ch:2,q:"α 螺旋每圈上升 0.54 nm、含 3.6 个氨基酸残基，其主链氢键形成于",o:["第 n 与 n+1 位残基之间","第 n 与 n+3 位残基之间","第 n 与 n+4 位残基之间","相邻侧链之间"],a:2,e:"α 螺旋中每个残基的 N—H 与沿链相隔 4 个残基的 C=O 形成氢键，即 n 与 n+4，氢键方向与螺旋轴基本平行。"},
+  {ch:2,q:"关于肽键，叙述正确的是",o:["可以自由旋转","具有部分双键性质，多呈反式构型","属于离子键","由侧链羧基与氨基形成"],a:1,e:"肽键的 C—N 键与羰基共轭，具有约 40% 的双键性质，不能自由旋转，Cα 多取反式（trans）构型以减少空间位阻。"},
+  {ch:2,q:"蛋白质的一级结构是指",o:["氨基酸的排列顺序","α 螺旋与 β 折叠的排布","各亚基的空间排布","侧链的空间取向"],a:0,e:"一级结构指多肽链中氨基酸的排列顺序及二硫键的位置，由肽键连接；二级及更高层次才涉及空间构象。"},
+  {ch:2,q:"关于分子伴侣，叙述正确的是",o:["是专门降解蛋白质的酶","辅助新生肽链正确折叠，但不提供折叠信息","是核糖体的组成蛋白","直接催化肽键的形成"],a:1,e:"分子伴侣通过结合并稳定折叠中间体、防止错误聚集来辅助折叠，但决定构象的信息仍来自一级结构，它不改变最终结构。"},
+
+  /* ---- 第3章 蛋白质的功能及其与结构之间的关系 ---- */
+  {ch:3,q:"血红蛋白的氧解离曲线呈 S 形，说明",o:["各亚基独立结合氧","存在正协同效应","氧亲和力恒定不变","不能与 2,3-BPG 结合"],a:1,e:"血红蛋白是四聚体，一个亚基结合 O₂ 后诱导 T 态向 R 态转变，提高其余亚基的亲和力，表现为正协同效应，曲线呈 S 形；肌红蛋白为双曲线。"},
+  {ch:3,q:"镰状细胞贫血的分子基础是",o:["α 链第 6 位 Glu 被 Val 取代","β 链第 6 位 Glu 被 Val 取代","β 链第 6 位 Val 被 Glu 取代","完全缺失血红素"],a:1,e:"HbS 是 β 链第 6 位谷氨酸被缬氨酸取代，产生疏水补丁，使脱氧血红蛋白聚合、红细胞镰变。"},
+  {ch:3,q:"波尔效应是指",o:["pH 降低或 CO₂ 升高使血红蛋白对氧的亲和力下降","pH 升高使血红蛋白释放氧","氧浓度升高使血红蛋白释放 CO₂","温度降低使血红蛋白释放氧"],a:0,e:"波尔效应指 H⁺ 浓度升高（pH 下降）或 CO₂ 分压升高时，血红蛋白对 O₂ 的亲和力下降、更易在组织中释放氧。"},
+  {ch:3,q:"胶原蛋白三股螺旋的稳定主要依赖",o:["链间氢键，并受羟脯氨酸羟化的增强","疏水核心的堆积","二硫键交联","钙离子桥"],a:0,e:"胶原蛋白富含 Gly-X-Y 重复（X 常为 Pro，Y 常为 Hyp），三股螺旋靠链间氢键稳定，Hyp 的羟基通过水桥进一步加固；维生素 C 是脯氨酸羟化酶的辅因子。"},
+
+  /* ---- 第4章 蛋白质的理化性质、分类及研究方法 ---- */
+  {ch:4,q:"盐析沉淀蛋白质的原理是",o:["破坏肽键","高浓度中性盐夺取水化层并中和表面电荷","使蛋白质变性失活","把 pH 调到等电点"],a:1,e:"高浓度中性盐（如硫酸铵）竞争水分子，破坏蛋白质的水化层并屏蔽表面电荷，使蛋白质聚集沉淀，过程温和、可逆，一般不变性。"},
+  {ch:4,q:"SDS-PAGE 测定蛋白质分子量的主要依据是",o:["蛋白质的等电点","蛋白质所带电荷的多少","迁移率只取决于分子量大小","蛋白质的疏水性"],a:2,e:"SDS 使蛋白质变性并带上大量负电荷，掩盖了不同蛋白质原有的电荷差异，迁移率只与分子量相关，因此可用于测定分子量。"},
+  {ch:4,q:"用凝胶过滤层析分离蛋白质时，最先被洗脱的是",o:["分子量最大的蛋白质","分子量最小的蛋白质","带负电最多的蛋白质","疏水性最强的蛋白质"],a:0,e:"凝胶过滤按分子大小分离：大分子不能进入凝胶颗粒内部，只能沿颗粒间隙流动，路径短，先被洗脱。"},
+  {ch:4,q:"蛋白质在 280 nm 处的紫外吸收主要来自",o:["肽键","色氨酸和酪氨酸","赖氨酸","天冬氨酸"],a:1,e:"芳香族氨基酸中 Trp、Tyr 的共轭侧链在 280 nm 有强吸收，可用于蛋白质的快速定量（A280）。"},
+  {ch:4,q:"双缩脲反应可用于",o:["测定蛋白质含量","测定游离氨基酸含量","分离蛋白质","测定蛋白质分子量"],a:0,e:"双缩脲反应是肽键与 Cu²⁺ 形成紫色络合物的反应，颜色深浅与肽键数目成正比，因此用于蛋白质定量。"},
+
+  /* ---- 第5章 核苷酸 ---- */
+  {ch:5,q:"下列属于嘧啶碱基的是",o:["腺嘌呤","鸟嘌呤","胞嘧啶","次黄嘌呤"],a:2,e:"嘧啶碱包括胞嘧啶（C）、胸腺嘧啶（T）、尿嘧啶（U）；腺嘌呤、鸟嘌呤、次黄嘌呤均为嘌呤。"},
+  {ch:5,q:"核苷酸由下列哪三部分组成",o:["碱基、戊糖、磷酸","碱基、己糖、磷酸","氨基酸、戊糖、磷酸","碱基、戊糖、硫酸"],a:0,e:"核苷酸＝碱基＋戊糖（核糖或脱氧核糖）＋磷酸；碱基与戊糖相连构成核苷。"},
+  {ch:5,q:"作为细胞内第二信使、由 ATP 经腺苷酸环化酶催化生成的是",o:["cAMP","cGMP","ATP 本身","NADPH"],a:0,e:"腺苷酸环化酶催化 ATP 生成 3′,5′-环腺苷酸（cAMP），后者激活蛋白激酶 A，参与多种激素的信号转导。"},
+  {ch:5,q:"稀有（修饰）碱基含量最高的核酸是",o:["DNA","mRNA","tRNA","rRNA"],a:2,e:"tRNA 含大量修饰碱基，如二氢尿嘧啶、假尿苷、次黄嘌呤等，与其稳定三级结构和识别密码子密切相关。"},
+
+  /* ---- 第6章 核酸的结构与功能 ---- */
+  {ch:6,q:"B 型 DNA 双螺旋的结构参数是",o:["右手螺旋，每圈约 10 个碱基对，螺距 3.4 nm","左手螺旋，每圈 12 个碱基对","右手螺旋，每圈 11 个碱基对，螺距 2.8 nm","单链卷曲结构"],a:0,e:"B-DNA 为右手双螺旋，每圈约 10.5 个碱基对，螺距 3.4 nm，直径 2 nm，相邻碱基对间距 0.34 nm。"},
+  {ch:6,q:"Chargaff 规则指的是",o:["A＝T，G＝C","A＝G，T＝C","A＋T＝G＋C","A＝U，G＝C"],a:0,e:"双链 DNA 中 A 与 T 配对、G 与 C 配对，故 A＝T、G＝C，嘌呤总数等于嘧啶总数，即 (A+G)＝(T+C)。"},
+  {ch:6,q:"tRNA 的 3′ 端共同序列是",o:["CCA","poly(A)","m⁷G","TATA"],a:0,e:"所有 tRNA 的 3′ 端均为 CCA-OH，氨基酸通过酯键连接在末端腺苷酸的 3′-OH 上。"},
+  {ch:6,q:"真核 mRNA 的 5′ 端帽子结构是",o:["m⁷GpppN","poly(A)","CCA","TATA 框"],a:0,e:"5′ 端为 7-甲基鸟苷通过 5′-5′ 三磷酸键连接形成的帽子结构，可保护 mRNA、协助核糖体识别并起始翻译。"},
+  {ch:6,q:"关于 Z 型 DNA，叙述正确的是",o:["左手双螺旋","右手双螺旋","单链结构","三链结构"],a:0,e:"Z-DNA 是左手螺旋，主链呈锯齿状（zigzag），常出现在嘌呤与嘧啶交替的 GC 富集序列中。"},
+
+  /* ---- 第7章 核酸的理化性质及研究方法 ---- */
+  {ch:7,q:"核酸变性时发生的变化是",o:["磷酸二酯键断裂","碱基对间氢键断裂、双螺旋解链","碱基被化学修饰","分子量明显降低"],a:1,e:"变性是维持双螺旋的次级键（氢键、碱基堆积力）被破坏，双链解开为单链，共价键不断裂，分子量不变。"},
+  {ch:7,q:"DNA 的 Tm 值",o:["与 GC 含量正相关","与 GC 含量负相关","与分子长度完全无关","与离子强度无关"],a:0,e:"GC 碱基对间有三个氢键，比 AT 更稳定，故 GC 含量越高 Tm 越高；Tm 还随离子强度升高而升高。"},
+  {ch:7,q:"检测特定 DNA 片段最常用的分子杂交方法是",o:["Southern 印迹","Northern 印迹","Western 印迹","双向电泳"],a:0,e:"Southern blot 检测 DNA，Northern blot 检测 RNA，Western blot 检测蛋白质。"},
+  {ch:7,q:"核酸在 260 nm 的紫外吸收升高（增色效应）说明",o:["核酸发生变性解链","核酸发生复性","核酸被完全降解为核苷酸","核酸被沉淀"],a:0,e:"双链解链后碱基暴露、碱基堆积作用减弱，260 nm 吸收增强，称增色效应，是核酸变性的标志。"},
+
+  /* ---- 第8章 酶学概论 ---- */
+  {ch:8,q:"关于酶的叙述，正确的是",o:["酶能改变反应的平衡常数","酶通过降低反应活化能加速反应","所有酶都是蛋白质","酶在反应中被消耗"],a:1,e:"酶只加速反应（降低活化能），不改变平衡常数，反应前后自身不被消耗；绝大多数酶是蛋白质，少数是 RNA（核酶）。"},
+  {ch:8,q:"酶催化反应的特点不包括",o:["高效性","高度专一性","反应条件温和","没有催化特异性"],a:3,e:"酶具有高效性、高度专一性、反应条件温和、活性可调节等特点，专一性正是酶的重要特征。"},
+  {ch:8,q:"按国际酶学分类，催化底物分子内基团重排的酶属于",o:["氧化还原酶","转移酶","异构酶","裂合酶"],a:2,e:"六大类为氧化还原酶、转移酶、水解酶、裂合酶、异构酶、连接酶；催化分子内基团重排的是异构酶。"},
+  {ch:8,q:"全酶是指",o:["酶蛋白与辅因子结合形成的复合物","单纯蛋白质","酶原","同工酶"],a:0,e:"全酶＝酶蛋白（决定专一性）＋辅因子（辅酶或辅基，参与催化），两者单独存在时通常都无活性。"},
+  {ch:8,q:"酶的活性中心通常由",o:["一级结构上相距较远、空间上彼此靠近的少数残基组成","序列上连续的一段残基组成","全部残基共同组成","辅因子单独构成"],a:0,e:"活性中心由空间上邻近的少数氨基酸残基构成，分为结合部位与催化部位，这些残基在一级结构上可能相距很远。"},
+
+  /* ---- 第9章 酶动力学 ---- */
+  {ch:9,q:"Km 值的物理意义是",o:["反应速度达到最大速度一半时的底物浓度","酶被底物饱和时的底物浓度","酶与底物复合物的解离常数","最大反应速度"],a:0,e:"Km 等于 v＝Vmax/2 时的底物浓度，反映酶对底物的亲和力，Km 越小亲和力越大；只有当 k₂ 远小于 k₋₁ 时 Km 才近似等于解离常数。"},
+  {ch:9,q:"竞争性抑制剂存在时，酶动力学参数的变化是",o:["Km 增大，Vmax 不变","Km 不变，Vmax 降低","Km 与 Vmax 均降低","Km 降低，Vmax 升高"],a:0,e:"竞争性抑制剂与底物竞争活性中心，使表观 Km 增大；提高底物浓度可克服抑制，故 Vmax 不变。"},
+  {ch:9,q:"非竞争性抑制的特点是",o:["Km 不变，Vmax 降低","Km 增大，Vmax 不变","Km 与 Vmax 都增大","不产生抑制作用"],a:0,e:"非竞争性抑制剂结合于活性中心以外的部位，不影响底物结合（Km 不变），但使有活性的酶量减少，Vmax 降低。"},
+  {ch:9,q:"别构酶的 v-[S] 动力学曲线通常呈",o:["S 形","双曲线","直线","钟形"],a:0,e:"别构酶多含多个亚基，存在协同效应，曲线呈 S 形（正协同）；Hill 系数 n＞1 表示正协同，n＝1 为米氏酶。"},
+  {ch:9,q:"在底物充足时，酶促反应的初速度与酶浓度的关系是",o:["成正比","成反比","无关","呈 S 形"],a:0,e:"此时 Vmax＝kcat[E]t，初速度与酶浓度成正比，这正是测定酶活力的理论基础。"},
+
+  /* ---- 第10章 酶的催化机制 ---- */
+  {ch:10,q:"“过渡态稳定”学说的核心是",o:["酶与底物基态紧密结合","酶与过渡态互补并结合，从而降低活化能","酶改变反应的平衡常数","酶为反应提供大量能量"],a:1,e:"酶活性中心在结构上与反应的过渡态互补，通过优先结合并稳定过渡态来降低活化能，而不是与基态底物结合得越紧越好。"},
+  {ch:10,q:"丝氨酸蛋白酶的催化三联体是",o:["Ser-His-Asp","Cys-His-Asn","Ser-Lys-Glu","Asp-Glu-His"],a:0,e:"胰凝乳蛋白酶、胰蛋白酶等的活性中心由 Ser195、His57、Asp102 组成，通过电荷接力使 Ser 的羟基具有强亲核性。"},
+  {ch:10,q:"溶菌酶催化肽聚糖水解的主要化学机制包括",o:["广义酸碱催化与过渡态稳定","只依靠金属离子","只依靠共价催化","自由基反应"],a:0,e:"溶菌酶由 Glu35 提供质子、Asp52 稳定碳正离子过渡态，使 NAM 与 NAG 之间的糖苷键断裂。"},
+  {ch:10,q:"酶的“邻近与定向效应”指的是",o:["酶使底物在活性中心靠近并以正确取向排列，提高有效浓度","酶加快底物的自由扩散","酶改变底物的 pKa","酶提高溶液温度"],a:0,e:"酶把多个底物结合到邻近位置并使它们以反应所需取向排列，相当于极大提高局部有效浓度并降低反应熵变，从而加速反应。"},
+
+  /* ---- 第11章 核酶 ---- */
+  {ch:11,q:"核酶是指",o:["具有催化活性的 RNA","催化 RNA 合成的酶","降解 RNA 的蛋白质","DNA 水解酶"],a:0,e:"核酶是具有催化功能的 RNA 分子，如四膜虫 rRNA 内含子的自我剪接、RNase P 的 RNA 组分、锤头核酶等。"},
+  {ch:11,q:"最早被发现的核酶是",o:["四膜虫 rRNA 前体的自我剪接","DNA 聚合酶","逆转录酶","限制性内切酶"],a:0,e:"Cech 发现四膜虫 26S rRNA 前体能自我剪接去除内含子，随后 Altman 证明 RNase P 的催化活性来自其 RNA 组分。"},
+  {ch:11,q:"核糖体大亚基中催化肽键形成的肽基转移酶中心，其化学本质是",o:["蛋白质","RNA","糖类","脂类"],a:1,e:"肽基转移酶中心由 23S/28S rRNA 构成，蛋白质主要起结构支撑作用，说明核糖体本质上是一种核酶。"},
+
+  /* ---- 第12章 酶活性的调节 ---- */
+  {ch:12,q:"别构调节的特点是",o:["调节剂结合在活性中心","调节剂结合在调节部位，引起酶构象改变","通过共价修饰实现","必须消耗 ATP"],a:1,e:"别构剂结合于活性中心以外的调节部位，通过改变酶构象影响活性，属于快速、可逆的“质变”调节。"},
+  {ch:12,q:"糖原磷酸化酶被磷酸化修饰后的变化是",o:["活性升高","活性被抑制","被降解","没有变化"],a:0,e:"磷酸化酶 b 经磷酸化酶激酶磷酸化后转变为活性高的磷酸化酶 a，是典型的共价修饰调节。"},
+  {ch:12,q:"酶原激活的本质是",o:["有限水解切除部分肽段，使活性中心形成","加入辅酶","改变 pH","磷酸化修饰"],a:0,e:"例如胰蛋白酶原被肠激酶切除 N 端六肽后，活性中心构象形成而表现活性；这属于不可逆的共价调节。"},
+  {ch:12,q:"同工酶是指",o:["催化相同反应但分子结构不同的酶","催化不同反应的酶","辅基不同的酶","无活性的酶原"],a:0,e:"同工酶催化同一化学反应，但一级结构、理化性质或动力学参数不同，如乳酸脱氢酶有五种同工酶。"},
+
+  /* ---- 第13章 酶的应用及研究方法 ---- */
+  {ch:13,q:"一个国际单位（U）的酶活力定义为",o:["25 ℃ 下每分钟催化 1 μmol 底物转化所需的酶量","每小时催化 1 mol 底物所需的酶量","每秒钟催化 1 mol 底物所需的酶量","每分钟催化 1 mg 底物所需的酶量"],a:0,e:"1 U 指在最适条件下（通常 25 ℃）每分钟催化 1 μmol 底物转化的酶量；比活力以 U/mg 蛋白表示，反映酶的纯度。"},
+  {ch:13,q:"固定化酶的主要优点是",o:["可重复使用，且产物与酶易于分离","活性一定高于游离酶","不再需要底物","可以改变反应的平衡常数"],a:0,e:"固定化酶可回收重复使用、产物易分离、稳定性提高，但固定化过程可能使酶活性有所下降。"},
+  {ch:13,q:"测定酶活力时通常测定",o:["初速度","终速度","平衡常数","Km 值"],a:0,e:"只有在底物消耗很少、产物抑制可忽略的初速度阶段，反应速率才与酶量成正比，因此测酶活力用初速度。"},
+
+  /* ---- 第14章 维生素与辅酶 ---- */
+  {ch:14,q:"NAD⁺ 和 NADP⁺ 的维生素来源是",o:["核黄素","烟酸（维生素 PP）","硫胺素","吡哆醇"],a:1,e:"烟酸（烟酰胺）构成 NAD⁺、NADP⁺，作为脱氢酶的辅酶传递氢和电子。"},
+  {ch:14,q:"硫胺素焦磷酸（TPP）作为辅酶参与的典型反应是",o:["α-酮酸的氧化脱羧","转氨基作用","羧化反应","一碳单位转移"],a:0,e:"TPP 是丙酮酸脱氢酶、α-酮戊二酸脱氢酶和转酮醇酶的辅酶，参与 α-酮酸脱羧及酮糖基转移。"},
+  {ch:14,q:"生物素作为辅酶主要参与",o:["羧化反应","脱羧反应","转氨基作用","水解反应"],a:0,e:"生物素是羧化酶（丙酮酸羧化酶、乙酰 CoA 羧化酶等）的辅基，通过羧基生物素中间体转移羧基。"},
+  {ch:14,q:"磷酸吡哆醛是下列哪类酶的辅酶",o:["转氨酶","脱氢酶","DNA 聚合酶","连接酶"],a:0,e:"维生素 B₆ 的活性形式磷酸吡哆醛（PLP）是转氨酶和氨基酸脱羧酶的辅酶，参与转氨与脱羧。"},
+  {ch:14,q:"长期严重缺乏维生素 C 会导致",o:["坏血病","脚气病","夜盲症","佝偻病"],a:0,e:"维生素 C 是脯氨酸、赖氨酸羟化酶的辅因子，缺乏使胶原合成障碍，导致坏血病（牙龈出血、伤口不愈等）。"},
+
+  /* ---- 第15章 糖类 ---- */
+  {ch:15,q:"下列属于非还原性二糖的是",o:["麦芽糖","乳糖","蔗糖","纤维二糖"],a:2,e:"蔗糖由葡萄糖与果糖的两个异头碳相互连接，两个还原基都被占用，没有游离的醛基或酮基，属非还原糖。"},
+  {ch:15,q:"支链淀粉的分支点由何种糖苷键形成",o:["α-1,4 糖苷键","α-1,6 糖苷键","β-1,4 糖苷键","α-1,2 糖苷键"],a:1,e:"直链部分为 α-1,4 糖苷键，分支处为 α-1,6 糖苷键；糖原的分支比支链淀粉更密。"},
+  {ch:15,q:"纤维素分子中葡萄糖之间以何种糖苷键连接",o:["α-1,4 糖苷键","β-1,4 糖苷键","α-1,6 糖苷键","β-1,6 糖苷键"],a:1,e:"纤维素由 β-D-葡萄糖以 β-1,4 糖苷键连接，人体缺乏纤维素酶不能消化，但它是重要的膳食纤维。"},
+  {ch:15,q:"细菌细胞壁肽聚糖的双糖单位是",o:["NAM 与 NAG","葡萄糖与果糖","葡萄糖与半乳糖","NAM 与 NAM"],a:0,e:"肽聚糖骨架由 N-乙酰葡糖胺（NAG）与 N-乙酰胞壁酸（NAM）以 β-1,4 糖苷键交替连接，并通过短肽交联。"},
+
+  /* ---- 第16章 脂质与生物膜 ---- */
+  {ch:16,q:"下列属于必需脂肪酸的是",o:["软脂酸","硬脂酸","亚油酸","油酸"],a:2,e:"人体不能合成亚油酸和 α-亚麻酸，必须从食物中获得，故称必需脂肪酸；油酸可由人体自行合成。"},
+  {ch:16,q:"关于生物膜流动性，叙述正确的是",o:["脂肪酸链不饱和度越高，流动性越大","胆固醇总是增加膜的流动性","温度升高流动性降低","膜蛋白越多流动性越大"],a:0,e:"不饱和脂肪酸的双键产生弯折，削弱链间堆积，使膜流动性增大；胆固醇在相变温度以上限制运动、以下防止结晶，起双向调节作用。"},
+  {ch:16,q:"Na⁺-K⁺-ATP 酶每水解一分子 ATP，转运的离子是",o:["3 个 Na⁺ 出、2 个 K⁺ 入","2 个 Na⁺ 出、3 个 K⁺ 入","3 个 K⁺ 出、2 个 Na⁺ 入","1 个 Na⁺ 出、1 个 K⁺ 入"],a:0,e:"每水解 1 分子 ATP，将 3 个 Na⁺ 泵出细胞、2 个 K⁺ 泵入细胞，造成胞内高 K⁺、胞外高 Na⁺，属原发性主动运输。"},
+  {ch:16,q:"关于简单扩散，叙述正确的是",o:["需要载体蛋白协助","需要消耗 ATP","顺浓度梯度，不需载体和能量","逆浓度梯度运输"],a:2,e:"简单扩散是小分子（O₂、CO₂、乙醇等）顺浓度梯度直接穿过脂双层的方式，既不需载体也不耗能。"},
+
+  /* ---- 第17章 激素及其受体介导的信号转导 ---- */
+  {ch:17,q:"肾上腺素作用于 β 受体后，细胞内生成的主要第二信使是",o:["cAMP","IP₃","Ca²⁺","DAG"],a:0,e:"β 受体通过 Gs 蛋白激活腺苷酸环化酶，使 ATP 生成 cAMP，进而激活蛋白激酶 A，引发级联放大。"},
+  {ch:17,q:"类固醇激素的受体通常位于",o:["细胞膜上","细胞质或细胞核内","线粒体外膜","内质网膜上"],a:1,e:"类固醇激素脂溶性强，可穿过细胞膜，与胞内（胞质或核内）受体结合，作为转录因子直接调节基因表达。"},
+  {ch:17,q:"胰岛素受体属于",o:["G 蛋白偶联受体","酪氨酸激酶受体","离子通道型受体","核受体"],a:1,e:"胰岛素受体是受体酪氨酸激酶，配体结合后发生自磷酸化并激活 IRS 等下游信号分子。"},
+  {ch:17,q:"磷脂酶 C 水解 PIP₂ 生成的两种第二信使是",o:["IP₃ 和 DAG","cAMP 和 cGMP","Ca²⁺ 和 NO","ATP 和 ADP"],a:0,e:"PIP₂ 被磷脂酶 C 水解为 IP₃（促使内质网释放 Ca²⁺）和 DAG（激活蛋白激酶 C），二者协同传递信号。"},
+
+  /* ---- 第18章 代谢总论 ---- */
+  {ch:18,q:"关于分解代谢与合成代谢，叙述正确的是",o:["分解代谢多产生 NADH，合成代谢多用 NADPH","两者都只产生 NADH","合成代谢总体上释放能量","分解代谢总体上消耗 ATP"],a:0,e:"分解代谢产能，产生 NADH 和 FADH₂；合成代谢耗能，多以 NADPH 作为还原剂。"},
+  {ch:18,q:"代谢的基本特征不包括",o:["由酶催化、分步进行","各条途径之间存在共同的中间产物","受整体调控","所有反应步骤都不可逆"],a:3,e:"代谢途径由多步酶促反应组成，多数步骤可逆，只有少数关键步骤不可逆，并作为调控点。"},
+  {ch:18,q:"阐明代谢途径最经典、最常用的研究方法是",o:["同位素示踪法","超速离心","电泳","层析"],a:0,e:"用 ¹⁴C、³H、¹⁵N 等同位素标记底物并追踪其转化产物，是阐明代谢途径的经典手段，如卡尔文用 ¹⁴CO₂ 揭示卡尔文循环。"},
+
+  /* ---- 第19章 生物能学 ---- */
+  {ch:19,q:"关于 ΔG，叙述正确的是",o:["ΔG＜0 表示反应可自发进行","ΔG＞0 表示反应可自发进行","ΔG＝0 表示反应停止","ΔG 与温度无关"],a:0,e:"ΔG＜0 为放能反应，可自发进行；ΔG＞0 为吸能反应，需与放能反应偶联；ΔG＝0 时体系处于平衡。"},
+  {ch:19,q:"下列化合物中磷酸基团转移势能最高的是",o:["ATP","磷酸烯醇式丙酮酸","6-磷酸葡萄糖","3-磷酸甘油"],a:1,e:"磷酸烯醇式丙酮酸的磷酸基转移势能最高（ΔG°′ 约 −61.9 kJ/mol），可将磷酸基转给 ADP 生成 ATP。"},
+  {ch:19,q:"细胞内吸能反应得以顺利进行的常见方式是",o:["与 ATP 水解等放能反应偶联","单纯提高温度","单纯增加底物浓度","加入大量催化剂"],a:0,e:"通过共同中间体（如磷酸基转移）与 ATP 水解等放能反应偶联，使总 ΔG＜0，吸能反应才能进行。"},
+
+  /* ---- 第20章 生物氧化 ---- */
+  {ch:20,q:"呼吸链中不向膜外泵出质子的复合体是",o:["复合体 I","复合体 II","复合体 III","复合体 IV"],a:1,e:"复合体 II（琥珀酸脱氢酶）只把电子交给泛醌，不跨膜泵质子，因此 FADH₂ 的 P/O 比低于 NADH。"},
+  {ch:20,q:"化学渗透学说的核心内容是",o:["电子传递建立跨膜质子梯度，驱动 ATP 合成","底物水平磷酸化产能","电子传递与 ATP 合成直接化学偶联","通过构象变化直接传递能量"],a:0,e:"Mitchell 提出电子传递使质子被泵出内膜形成电化学梯度，质子经 ATP 合酶回流驱动 ADP 磷酸化。"},
+  {ch:20,q:"氰化物中毒的机制是",o:["抑制复合体 IV（细胞色素 c 氧化酶）","解偶联作用","抑制 ATP 合酶","抑制复合体 I"],a:0,e:"氰化物与细胞色素 c 氧化酶中的 Fe³⁺ 结合，阻断电子传递给 O₂，细胞无法利用氧进行氧化磷酸化。"},
+  {ch:20,q:"2,4-二硝基苯酚的作用是",o:["解偶联剂，使氧化与磷酸化脱节","呼吸链抑制剂","ATP 合酶抑制剂","电子载体"],a:0,e:"DNP 是脂溶性质子载体，把质子带回基质，消除质子梯度，电子传递仍继续但 ATP 不能合成，能量以热的形式散失。"},
+  {ch:20,q:"1 分子 NADH 经呼吸链氧化，其 P/O 比约为",o:["1.0","1.5","2.5","3.0"],a:2,e:"按现代测定值，NADH 的 P/O 比约为 2.5，FADH₂ 约为 1.5（旧教材分别记为 3 和 2）。"},
+
+  /* ---- 第21章 生物大分子的消化和吸收 ---- */
+  {ch:21,q:"胰蛋白酶原的生理激活剂是",o:["胃酸","肠激酶（肠肽酶）","胆汁酸","胰淀粉酶"],a:1,e:"肠激酶切除胰蛋白酶原 N 端六肽使其激活；激活后的胰蛋白酶又可激活糜蛋白酶原等其他酶原（自身激活）。"},
+  {ch:21,q:"胆汁酸在脂类消化中的作用是",o:["水解甘油三酯","乳化脂肪，形成混合微团","合成脂肪","氧化脂肪酸"],a:1,e:"胆汁酸是乳化剂，把脂肪分散成微滴，增大脂肪酶的作用面积，并形成混合微团促进吸收，本身不含消化酶。"},
+  {ch:21,q:"葡萄糖在小肠上皮细胞刷状缘的吸收主要依靠",o:["SGLT1（Na⁺-葡萄糖协同转运体）","GLUT1","简单扩散","Na⁺-K⁺ 泵"],a:0,e:"葡萄糖逆浓度梯度经 SGLT1 与 Na⁺ 协同转运进入细胞（继发性主动运输），再由基底面的 GLUT2 进入血液。"},
+
+  /* ---- 第22章 糖酵解 ---- */
+  {ch:22,q:"1 分子葡萄糖经糖酵解净生成",o:["2 ATP 和 2 NADH","4 ATP 和 2 NADH","2 ATP 和 4 NADH","36 ATP"],a:0,e:"糖酵解共产生 4 分子 ATP，前期消耗 2 分子 ATP，净得 2 ATP；同时生成 2 分子 NADH 和 2 分子丙酮酸。"},
+  {ch:22,q:"糖酵解最重要的关键限速酶是",o:["己糖激酶","磷酸果糖激酶-1","醛缩酶","烯醇化酶"],a:1,e:"PFK-1 催化 6-磷酸果糖生成果糖-1,6-二磷酸，是最重要的限速步骤，受 ATP、柠檬酸抑制，被 AMP、ADP 和果糖-2,6-二磷酸激活。"},
+  {ch:22,q:"糖酵解中催化不可逆反应的酶不包括",o:["己糖激酶","磷酸果糖激酶-1","丙酮酸激酶","3-磷酸甘油醛脱氢酶"],a:3,e:"三个不可逆反应分别由己糖激酶、PFK-1、丙酮酸激酶催化；3-磷酸甘油醛脱氢酶催化的反应是可逆的。"},
+  {ch:22,q:"无氧条件下，哺乳动物细胞中丙酮酸的主要去向是",o:["还原为乳酸","生成乙酰 CoA","羧化为草酰乙酸","转氨基生成丙氨酸"],a:0,e:"缺氧时 NADH 不能经呼吸链氧化，丙酮酸在乳酸脱氢酶作用下还原为乳酸，使 NAD⁺ 再生以维持糖酵解进行。"},
+  {ch:22,q:"2,3-BPG 在红细胞中的作用是",o:["降低血红蛋白对氧的亲和力","提高血红蛋白对氧的亲和力","抑制糖酵解","促进糖异生"],a:0,e:"2,3-BPG 结合脱氧血红蛋白的中央孔，稳定 T 态，降低氧亲和力，促进组织释氧；它由糖酵解支路生成。"},
+
+  /* ---- 第23章 三羧酸循环 ---- */
+  {ch:23,q:"1 分子乙酰 CoA 经一轮三羧酸循环生成的产物是",o:["3 NADH、1 FADH₂、1 GTP、2 CO₂","2 NADH、2 FADH₂、2 CO₂","4 NADH、1 ATP、1 CO₂","1 NADH、1 FADH₂、1 CO₂"],a:0,e:"一轮循环产生 3 NADH、1 FADH₂、1 GTP（ATP）和 2 CO₂，同时草酰乙酸再生。"},
+  {ch:23,q:"三羧酸循环的主要限速酶是",o:["柠檬酸合酶","异柠檬酸脱氢酶","延胡索酸酶","苹果酸脱氢酶"],a:1,e:"异柠檬酸脱氢酶是主要限速酶，受 ADP 激活、ATP 和 NADH 抑制；柠檬酸合酶和 α-酮戊二酸脱氢酶也受调控。"},
+  {ch:23,q:"三羧酸循环中结合在线粒体内膜、同时作为呼吸链复合体 II 的酶是",o:["柠檬酸合酶","琥珀酸脱氢酶","顺乌头酸酶","异柠檬酸脱氢酶"],a:1,e:"琥珀酸脱氢酶结合在线粒体内膜内侧，以 FAD 为辅基，直接把电子交给泛醌，即呼吸链复合体 II。"},
+  {ch:23,q:"乙醛酸循环特有的两个酶是",o:["异柠檬酸裂解酶和苹果酸合酶","柠檬酸合酶和顺乌头酸酶","丙酮酸羧化酶和 PEPCK","己糖激酶和 PFK-1"],a:0,e:"乙醛酸循环通过异柠檬酸裂解酶和苹果酸合酶绕过两个脱羧步骤，使乙酰 CoA 净合成糖类，存在于植物和微生物中。"},
+  {ch:23,q:"三羧酸循环最重要的回补反应是",o:["丙酮酸羧化为草酰乙酸","乙酰 CoA 水解为乙酸","柠檬酸裂解为乙酰 CoA 和草酰乙酸","琥珀酸氧化为延胡索酸"],a:0,e:"丙酮酸羧化酶催化丙酮酸生成草酰乙酸，补充循环中间物，是最重要的回补（anaplerotic）反应。"},
+
+  /* ---- 第24章 磷酸戊糖途径 ---- */
+  {ch:24,q:"磷酸戊糖途径的主要产物是",o:["NADPH 和 5-磷酸核糖","NADH 和 ATP","FADH₂ 和草酰乙酸","丙酮酸和乳酸"],a:0,e:"氧化相产生 NADPH 和 5-磷酸核糖，前者供还原性合成使用，后者用于核苷酸合成。"},
+  {ch:24,q:"磷酸戊糖途径的限速酶是",o:["葡萄糖-6-磷酸脱氢酶","转酮醇酶","转醛醇酶","6-磷酸葡萄糖酸内酯酶"],a:0,e:"G6PD 催化 6-磷酸葡萄糖脱氢生成 6-磷酸葡萄糖酸内酯，是限速步骤，受 NADPH/NADP⁺ 比值调控。"},
+  {ch:24,q:"蚕豆病（食用蚕豆后发生溶血）的生化基础是",o:["葡萄糖-6-磷酸脱氢酶缺乏，NADPH 生成不足","丙酮酸激酶缺乏","血红蛋白结构异常","铁缺乏"],a:0,e:"G6PD 缺乏使红细胞 NADPH 不足，谷胱甘肽不能维持还原态，抗氧化能力下降，导致氧化损伤和溶血。"},
+  {ch:24,q:"磷酸戊糖途径非氧化相中，催化二碳单位转移的酶是",o:["转酮醇酶","转醛醇酶","磷酸糖异构酶","差向异构酶"],a:0,e:"转酮醇酶转移二碳单位（酮糖基），转醛醇酶转移三碳单位（醛糖基），二者共同把戊糖磷酸重排为糖酵解中间物。"},
+
+  /* ---- 第25章 糖异生 ---- */
+  {ch:25,q:"糖异生的主要器官是",o:["肝脏","骨骼肌","脑","红细胞"],a:0,e:"肝脏是糖异生的主要场所（长期饥饿时肾脏也参与）；肌肉缺乏葡萄糖-6-磷酸酶，不能把糖原分解为游离葡萄糖释放入血。"},
+  {ch:25,q:"下列酶中不属于糖异生特有（绕行）反应的是",o:["丙酮酸羧化酶","磷酸烯醇式丙酮酸羧激酶","果糖二磷酸酶-1","磷酸果糖激酶-1"],a:3,e:"糖异生用丙酮酸羧化酶、PEPCK、果糖二磷酸酶-1 和葡萄糖-6-磷酸酶绕过三个不可逆步骤；PFK-1 只存在于糖酵解。"},
+  {ch:25,q:"从 2 分子丙酮酸合成 1 分子葡萄糖需消耗",o:["4 ATP 和 2 GTP","2 ATP","6 GTP","2 ATP 和 2 GTP"],a:0,e:"丙酮酸羧化消耗 2 ATP，PEPCK 消耗 2 GTP，磷酸甘油酸激酶消耗 2 ATP，合计 4 ATP＋2 GTP（相当于 6 个高能磷酸键）。"},
+  {ch:25,q:"乳酸循环（Cori 循环）是指",o:["肌肉产生的乳酸运至肝脏异生为葡萄糖，再运回肌肉","肝脏产生乳酸运至肌肉氧化","脂肪在肝脏转化为糖","糖在肌肉转化为脂肪"],a:0,e:"剧烈运动时肌肉经无氧糖酵解产生乳酸，经血液运到肝脏异生为葡萄糖，再返回肌肉利用，形成 Cori 循环。"},
+
+  /* ---- 第26章 光合作用 ---- */
+  {ch:26,q:"光合作用光反应发生的部位是",o:["叶绿体基质","类囊体膜","细胞质基质","线粒体内膜"],a:1,e:"光反应在类囊体膜上进行（光系统、电子传递链、ATP 合酶），暗反应（卡尔文循环）在叶绿体基质中进行。"},
+  {ch:26,q:"光合作用中水裂解放出氧气的是",o:["PSⅡ 的放氧复合物","PSⅠ","细胞色素 b6/f 复合体","ATP 合酶"],a:0,e:"PSⅡ 含锰簇放氧复合物（OEC），通过水的光解产生 O₂、H⁺ 和电子，是地球大气氧的来源。"},
+  {ch:26,q:"卡尔文循环中固定 CO₂ 的酶是",o:["RuBisCO","PEP 羧化酶","丙酮酸羧化酶","碳酸酐酶"],a:0,e:"RuBisCO 催化核酮糖-1,5-二磷酸与 CO₂ 结合，生成 2 分子 3-磷酸甘油酸，是光合碳固定的关键酶，也是自然界含量最丰富的蛋白质。"},
+  {ch:26,q:"C4 植物降低光呼吸的机制是",o:["先在叶肉细胞由 PEP 羧化酶固定 CO₂ 形成四碳酸，再在维管束鞘细胞释放 CO₂","直接提高 RuBisCO 的活性","长期关闭气孔","不进行卡尔文循环"],a:0,e:"C4 途径在叶肉细胞用对 CO₂ 亲和力高的 PEP 羧化酶固定 CO₂，转运至维管束鞘细胞释放，提高局部 CO₂ 浓度，抑制 RuBisCO 的加氧反应。"},
+
+  /* ---- 第27章 糖原代谢 ---- */
+  {ch:27,q:"糖原分解的关键酶是",o:["糖原磷酸化酶","糖原合酶","分支酶","糖原脱支酶"],a:0,e:"糖原磷酸化酶从非还原端逐个磷酸解 α-1,4 糖苷键，生成 1-磷酸葡萄糖，是糖原分解的限速酶。"},
+  {ch:27,q:"糖原分解产生的 1-磷酸葡萄糖转变为 6-磷酸葡萄糖，催化该反应的酶是",o:["磷酸葡萄糖变位酶","己糖激酶","糖原磷酸化酶","葡萄糖-6-磷酸酶"],a:0,e:"磷酸葡萄糖变位酶催化 1-磷酸葡萄糖与 6-磷酸葡萄糖互变；肝脏还有葡萄糖-6-磷酸酶可释放游离葡萄糖。"},
+  {ch:27,q:"糖原合成时葡萄糖的活化形式是",o:["UDP-葡萄糖","ADP-葡萄糖","1-磷酸葡萄糖","6-磷酸葡萄糖"],a:0,e:"葡萄糖-1-磷酸与 UTP 反应生成 UDP-葡萄糖，糖原合酶将其葡萄糖基转移到糖原非还原端。"},
+
+  /* ---- 第28章 脂肪、磷脂和糖脂的代谢 ---- */
+  {ch:28,q:"脂肪（甘油三酯）水解的限速酶是",o:["激素敏感性脂肪酶","脂蛋白脂肪酶","磷脂酶 A₂","乙酰 CoA 羧化酶"],a:0,e:"激素敏感性脂肪酶（HSL）受肾上腺素等通过 cAMP-PKA 途径磷酸化激活，催化脂肪动员的限速步骤。"},
+  {ch:28,q:"合成磷脂酰胆碱（卵磷脂）时，胆碱需先活化为",o:["CDP-胆碱","UDP-胆碱","乙酰胆碱","磷酸胆碱"],a:0,e:"胆碱经胆碱激酶生成磷酸胆碱，再与 CTP 反应生成 CDP-胆碱，最后与 DAG 缩合生成磷脂酰胆碱。"},
+  {ch:28,q:"血浆脂蛋白中密度最低、富含甘油三酯的是",o:["乳糜微粒","LDL","HDL","VLDL"],a:0,e:"乳糜微粒主要运输外源甘油三酯，脂质比例最高、蛋白最少，故密度最低；LDL 运输胆固醇，HDL 参与胆固醇逆向转运。"},
+
+  /* ---- 第29章 脂肪酸代谢 ---- */
+  {ch:29,q:"脂肪酸 β 氧化每一轮不包括的步骤是",o:["脱氢","水化","硫解","羧化"],a:3,e:"β 氧化四步为脱氢（FAD）、水化、再脱氢（NAD⁺）、硫解，生成 1 FADH₂、1 NADH 和 1 乙酰 CoA；羧化是脂肪酸合成的第一步。"},
+  {ch:29,q:"长链脂肪酸进入线粒体基质需要",o:["肉碱穿梭系统","柠檬酸穿梭","苹果酸-天冬氨酸穿梭","直接自由扩散"],a:0,e:"脂酰 CoA 不能直接穿过线粒体内膜，需转化为脂酰肉碱经肉碱-脂酰肉碱转位酶进入基质，这是 β 氧化的限速步骤。"},
+  {ch:29,q:"脂肪酸合成的限速酶是",o:["乙酰 CoA 羧化酶","脂肪酸合酶","肉碱脂酰转移酶Ⅰ","硫解酶"],a:0,e:"乙酰 CoA 羧化酶催化乙酰 CoA 生成丙二酰 CoA，是脂肪酸合成的限速步骤，受柠檬酸激活、软脂酰 CoA 抑制。"},
+  {ch:29,q:"关于脂肪酸合成与 β 氧化的区别，叙述正确的是",o:["合成在胞质进行、消耗 NADPH；氧化在线粒体进行、产生 NADH 和 FADH₂","两者都在线粒体进行","合成消耗 NADH","氧化消耗 NADPH"],a:0,e:"合成在胞质以丙二酰 CoA 为原料、ACP 为载体、消耗 NADPH；氧化在线粒体以脂酰 CoA 为底物、产生 NADH 和 FADH₂。"},
+
+  /* ---- 第30章 胆固醇代谢 ---- */
+  {ch:30,q:"胆固醇合成的限速酶是",o:["HMG-CoA 还原酶","HMG-CoA 合酶","乙酰 CoA 羧化酶","鲨烯环化酶"],a:0,e:"HMG-CoA 还原酶催化 HMG-CoA 还原为甲羟戊酸，是胆固醇合成的关键调控点，他汀类药物即其竞争性抑制剂。"},
+  {ch:30,q:"胆固醇在体内不能彻底氧化分解，其主要的代谢去路是",o:["转变为胆汁酸","氧化为 CO₂ 和水","转变为葡萄糖","转变为脂肪酸"],a:0,e:"胆固醇的环状骨架不能被彻底氧化，主要转变为胆汁酸、类固醇激素和维生素 D₃ 而被利用或排出。"},
+  {ch:30,q:"将内源性胆固醇运送到肝外组织的主要脂蛋白是",o:["LDL","HDL","乳糜微粒","VLDL"],a:0,e:"LDL 富含胆固醇，通过 LDL 受体被肝外组织摄取；HDL 负责把外周组织的胆固醇运回肝脏（逆向转运）。"},
+  {ch:30,q:"家族性高胆固醇血症最常见的分子基础是",o:["LDL 受体缺陷","HDL 合成过多","载脂蛋白 AⅠ 缺陷","胆固醇合成完全缺失"],a:0,e:"LDL 受体基因突变使 LDL 不能被有效清除，血浆 LDL 显著升高，导致早发动脉粥样硬化。"},
+
+  /* ---- 第31章 氨基酸代谢 ---- */
+  {ch:31,q:"联合脱氨基作用中，把氨基转移给 α-酮戊二酸生成谷氨酸的酶是",o:["转氨酶","谷氨酸脱氢酶","L-氨基酸氧化酶","谷氨酰胺酶"],a:0,e:"转氨酶把氨基转给 α-酮戊二酸生成谷氨酸，再由谷氨酸脱氢酶氧化脱氨释放 NH₃，二者联合完成脱氨基作用。"},
+  {ch:31,q:"尿素循环中，除游离氨外，提供另一个氮原子的直接供体是",o:["天冬氨酸","丙氨酸","谷氨酰胺","甘氨酸"],a:0,e:"尿素的两个氮分别来自游离氨（经氨甲酰磷酸）和天冬氨酸；循环在肝细胞中进行，限速酶为氨甲酰磷酸合成酶Ⅰ。"},
+  {ch:31,q:"苯丙酮尿症的生化基础是",o:["苯丙氨酸羟化酶缺陷","酪氨酸酶缺陷","尿黑酸氧化酶缺陷","支链 α-酮酸脱氢酶缺陷"],a:0,e:"苯丙氨酸羟化酶缺乏使苯丙氨酸不能转变为酪氨酸，转而生成苯丙酮酸，蓄积后损伤神经系统，需限制苯丙氨酸摄入。"},
+  {ch:31,q:"一碳单位的载体是",o:["四氢叶酸","生物素","TPP","辅酶 A"],a:0,e:"四氢叶酸（THF）可携带甲基、甲烯基、甲酰基等一碳单位，参与核苷酸合成和甲硫氨酸循环。"},
+
+  /* ---- 第32章 核苷酸代谢 ---- */
+  {ch:32,q:"嘌呤环中的碳原子主要来自",o:["甘氨酸、甲酸盐和 CO₂","葡萄糖","乙酸","丙酮酸"],a:0,e:"嘌呤环由甘氨酸提供 C4、C5、N7，甲酸盐提供 C2、C8，CO₂ 提供 C6，谷氨酰胺提供 N3、N9，天冬氨酸提供 N1。"},
+  {ch:32,q:"人体内嘌呤分解代谢的终产物是",o:["尿酸","尿素","β-丙氨酸","NH₃"],a:0,e:"人类缺乏尿酸氧化酶，嘌呤分解的终产物是尿酸；生成过多或排泄不畅可导致痛风。"},
+  {ch:32,q:"嘌呤核苷酸补救合成途径中，催化次黄嘌呤和鸟嘌呤回收的关键酶是",o:["HGPRT","PRPP 合成酶","核糖核苷酸还原酶","腺苷脱氨酶"],a:0,e:"HGPRT 催化次黄嘌呤/鸟嘌呤与 PRPP 反应生成 IMP/GMP；该酶缺陷会导致 Lesch-Nyhan 综合征。"},
+  {ch:32,q:"核糖核苷酸还原酶催化的是",o:["NDP → dNDP","NTP → NDP","嘌呤 → 嘧啶","尿酸生成"],a:0,e:"核糖核苷酸还原酶在 NDP 水平把核糖的 2′-OH 还原为脱氧，生成 dNDP，是脱氧核苷酸合成的关键酶。"},
+
+  /* ---- 第33章 DNA复制 ---- */
+  {ch:33,q:"DNA 复制的半保留性是指",o:["每个子代 DNA 含一条亲代链和一条新合成链","子代 DNA 的两条链都是新合成的","子代 DNA 的两条链都来自亲代","只有一条链被复制"],a:0,e:"Meselson-Stahl 密度梯度离心实验证明 DNA 以半保留方式复制，每个子代分子一条链来自亲代，另一条为新合成。"},
+  {ch:33,q:"大肠杆菌 DNA 复制叉上的主要合成酶是",o:["DNA 聚合酶Ⅰ","DNA 聚合酶Ⅲ","DNA 聚合酶Ⅱ","RNA 聚合酶"],a:1,e:"Pol Ⅲ 是复制叉上的主要延伸酶，持续合成能力强、速度快；Pol Ⅰ 主要切除 RNA 引物并填补缺口。"},
+  {ch:33,q:"DNA 聚合酶的链合成方向是",o:["5′→3′","3′→5′","双向同时进行","随机方向"],a:0,e:"DNA 聚合酶只能在游离的 3′-OH 上添加 dNTP，故合成方向为 5′→3′，这决定了后随链必须分段合成冈崎片段。"},
+  {ch:33,q:"冈崎片段出现在",o:["前导链","后随链","两条链都会大量出现","复制起始点"],a:1,e:"后随链的模板方向与复制叉移动方向相反，只能分段合成冈崎片段，再由 DNA 连接酶连接成完整链。"},
+  {ch:33,q:"真核生物线性染色体末端得以完整复制的关键是",o:["端粒酶，一种含 RNA 模板的逆转录酶","DNA 聚合酶 α","解旋酶","拓扑异构酶Ⅰ"],a:0,e:"端粒酶以自身 RNA 为模板逆转录合成端粒重复序列，解决线性染色体末端缩短问题；多数体细胞端粒酶活性很低。"},
+
+  /* ---- 第34章 DNA的损伤、修复和突变 ---- */
+  {ch:34,q:"紫外线照射最常引起的 DNA 损伤是",o:["嘧啶二聚体","嘌呤二聚体","DNA 双链断裂","碱基脱氨基"],a:0,e:"紫外线使相邻嘧啶（多为胸腺嘧啶）形成环丁烷嘧啶二聚体，阻碍复制和转录，主要由核苷酸切除修复去除。"},
+  {ch:34,q:"着色性干皮病患者的修复缺陷在于",o:["核苷酸切除修复","错配修复","碱基切除修复","重组修复"],a:0,e:"患者 XP 基因（如 XPA、XPC）缺陷，不能修复紫外线造成的嘧啶二聚体，皮肤癌发病率极高。"},
+  {ch:34,q:"大肠杆菌错配修复系统识别新合成链的机制是",o:["新链暂时尚未被甲基化","新链具有特殊序列","旧链被优先降解","依靠 RNA 引物"],a:0,e:"Dam 甲基化酶对新链的甲基化存在延迟，MutH 依据甲基化状态识别母链、切除新链上的错配碱基。"},
+  {ch:34,q:"碱基切除修复中，最先识别并切除受损碱基的酶是",o:["DNA 糖苷酶","核酸内切酶","DNA 连接酶","解旋酶"],a:0,e:"DNA 糖苷酶水解受损碱基与脱氧核糖之间的 N-糖苷键形成 AP 位点，随后由 AP 核酸内切酶等继续处理。"},
+
+  /* ---- 第35章 DNA重组 ---- */
+  {ch:35,q:"同源重组中催化单链侵入和同源配对的蛋白是",o:["RecA（真核生物为 Rad51）","RecBCD","RuvC","DNA 连接酶"],a:0,e:"RecA/Rad51 在单链 DNA 上形成核蛋白丝，促进其侵入同源双链并寻找同源序列，是同源重组的核心步骤。"},
+  {ch:35,q:"Holliday 中间体是指",o:["同源重组中两条双链交叉形成的四链结构","DNA 复制叉","转录泡","剪接体复合物"],a:0,e:"Holliday 交叉是重组过程中两条同源双链交叉连接形成的 X 形结构，可被 RuvC 等核酸酶切割而解离。"},
+  {ch:35,q:"转座子是指",o:["能在基因组内移动位置的 DNA 序列","只存在于细菌质粒中的 DNA","一类 mRNA","一段启动子"],a:0,e:"转座子（跳跃基因，由 McClintock 发现）可通过复制型或非复制型机制在基因组中移动，导致基因失活或染色体重排。"},
+
+  /* ---- 第36章 DNA转录 ---- */
+  {ch:36,q:"与 DNA 聚合酶不同，RNA 聚合酶的特点是",o:["不需要引物即可起始转录","必须依赖 RNA 引物","只能沿 3′→5′ 方向合成","以 dNTP 为底物"],a:0,e:"RNA 聚合酶可直接在启动子处起始转录，不需要引物，以 NTP 为底物，合成方向同样是 5′→3′。"},
+  {ch:36,q:"大肠杆菌 RNA 聚合酶中负责识别启动子的亚基是",o:["α 亚基","β 亚基","β′ 亚基","σ 因子"],a:3,e:"σ 因子识别启动子的 −10 区和 −35 区，起始转录后脱落，核心酶（α₂ββ′ω）继续延伸 RNA 链。"},
+  {ch:36,q:"真核生物中合成 mRNA 前体的 RNA 聚合酶是",o:["RNA 聚合酶Ⅰ","RNA 聚合酶Ⅱ","RNA 聚合酶Ⅲ","线粒体 RNA 聚合酶"],a:1,e:"Pol Ⅰ 合成 rRNA 前体（45S），Pol Ⅱ 合成 mRNA 前体及多数 snRNA，Pol Ⅲ 合成 tRNA、5S rRNA 等小 RNA。"},
+  {ch:36,q:"模板链与编码链的关系是",o:["二者互补，编码链序列与 mRNA 相同（T 对应 U）","二者序列完全相同","编码链是被转录的链","模板链序列与 mRNA 相同"],a:0,e:"模板链（反义链）被转录，编码链（有义链）与 mRNA 序列一致，只是 T 对应 U。"},
+
+  /* ---- 第37章 转录后加工 ---- */
+  {ch:37,q:"真核 mRNA 的 3′ 端加工方式是",o:["添加 poly(A) 尾","添加帽子结构","剪接去除内含子","添加 CCA 序列"],a:0,e:"mRNA 前体在 3′ 端被切割并加上 80～250 个腺苷酸的 poly(A) 尾，可增强其稳定性和翻译效率。"},
+  {ch:37,q:"剪接体的主要成分是",o:["snRNP 与 mRNA 前体","核糖体与 mRNA","DNA 聚合酶与模板","组蛋白与 DNA"],a:0,e:"剪接体由 U1、U2、U4、U5、U6 snRNP 及多种蛋白组成，识别 5′ 剪接位点、分支点和 3′ 剪接位点，通过两步转酯反应完成剪接。"},
+  {ch:37,q:"Ⅰ 类内含子自我剪接的特点是",o:["需要游离鸟苷（或 GMP）作为辅因子","需要大量 ATP","由蛋白酶催化","不形成任何中间结构"],a:0,e:"Ⅰ 类内含子以游离鸟苷的 3′-OH 攻击 5′ 剪接位点完成自我剪接；Ⅱ 类内含子形成套索结构，机制与剪接体相似。"},
+  {ch:37,q:"tRNA 前体 3′ 端加工后需添加的序列是",o:["CCA","poly(A)","m⁷G 帽","TATA"],a:0,e:"tRNA 核苷酸转移酶在 3′ 端添加 CCA，末端腺苷酸的 3′-OH 是氨基酸的连接位点。"},
+
+  /* ---- 第38章 基因组RNA的复制 ---- */
+  {ch:38,q:"逆转录酶具有的酶活性是",o:["RNA 依赖的 DNA 聚合酶、RNase H 和 DNA 依赖的 DNA 聚合酶","只有 RNA 聚合酶活性","只有核酸内切酶活性","只有连接酶活性"],a:0,e:"逆转录酶以 RNA 为模板合成 DNA，其 RNase H 活性降解 RNA 链，还能以新合成的 DNA 为模板合成第二条链。"},
+  {ch:38,q:"逆转录现象的发现补充了中心法则，它说明",o:["遗传信息可以由 RNA 流向 DNA","DNA 可以自我复制","密码子具有简并性","转录具有方向性"],a:0,e:"逆转录说明遗传信息可从 RNA 传给 DNA，补充了中心法则，对逆转录病毒研究和基因工程意义重大。"},
+  {ch:38,q:"负链 RNA 病毒的基因组",o:["不能直接作为 mRNA，需先合成正链 RNA","可直接作为 mRNA 翻译","是双链 DNA","不需要任何聚合酶"],a:0,e:"负链 RNA 病毒颗粒携带 RNA 依赖的 RNA 聚合酶，先以负链为模板转录出正链 RNA 作为 mRNA，再进行基因组复制。"},
+
+  /* ---- 第39章 蛋白质的生物合成及其在细胞内的降解 ---- */
+  {ch:39,q:"遗传密码的简并性是指",o:["一种氨基酸可由多个密码子编码","一个密码子可编码多种氨基酸","密码子之间相互重叠","密码子没有终止信号"],a:0,e:"64 个密码子中 61 个编码氨基酸，多数氨基酸有 2～6 个密码子；简并性降低了点突变的有害影响。"},
+  {ch:39,q:"翻译的起始密码子通常是",o:["AUG","UAA","UAG","UGA"],a:0,e:"AUG 既编码甲硫氨酸又作为起始信号（细菌中为甲酰甲硫氨酸）；UAA、UAG、UGA 是终止密码子。"},
+  {ch:39,q:"核糖体上肽键的形成发生在",o:["A 位","P 位","E 位","mRNA 上"],a:1,e:"肽基转移酶中心位于大亚基，催化 P 位肽酰基转移到 A 位氨酰-tRNA 的氨基上；随后转位使肽酰-tRNA 进入 P 位。"},
+  {ch:39,q:"细菌翻译起始时，直接进入 P 位的是",o:["fMet-tRNAfMet","Met-tRNAMet","空载 tRNA","氨酰-tRNA 合成酶"],a:0,e:"细菌起始由 fMet-tRNAfMet 与 IF2 结合后直接进入 P 位；真核生物起始进入 P 位的是 Met-tRNAi。"},
+  {ch:39,q:"“摆动假说”解释的是",o:["反密码子第一位与密码子第三位配对的灵活性","核糖体沿 mRNA 的移动","肽键的形成机制","起始因子的作用"],a:0,e:"Crick 提出反密码子 5′ 端碱基与密码子 3′ 端碱基配对不严格（如 G 可与 U 配对），使一种 tRNA 能识别多个同义密码子。"},
+
+  /* ---- 第40章 蛋白质的翻译后加工及其定向和分拣 ---- */
+  {ch:40,q:"引导分泌蛋白进入内质网的信号是",o:["N 端信号肽","poly(A) 尾","核定位信号","泛素标签"],a:0,e:"信号肽（多为 N 端 13～36 个疏水残基）被 SRP 识别，引导核糖体结合到内质网膜，实现共翻译转运。"},
+  {ch:40,q:"内质网中二硫键的形成与重排由何种酶催化",o:["蛋白质二硫键异构酶（PDI）","蛋白酶","糖基转移酶","蛋白激酶"],a:0,e:"PDI 催化半胱氨酸残基间二硫键的形成、还原与重排，帮助蛋白质获得正确构象。"},
+  {ch:40,q:"泛素-蛋白酶体途径中被泛素标记的蛋白质由什么降解",o:["26S 蛋白酶体","溶酶体","直接水解","排出细胞"],a:0,e:"泛素经 E1、E2、E3 级联连接到底物蛋白，多聚泛素化的蛋白被 26S 蛋白酶体识别并降解为短肽，过程消耗 ATP。"},
+  {ch:40,q:"“N 端规则”是指",o:["蛋白质的半衰期与其 N 端氨基酸种类相关","所有蛋白质 N 端都是甲硫氨酸","N 端序列决定蛋白质折叠","N 端决定糖基化位点"],a:0,e:"Varshavsky 发现蛋白质 N 端残基的性质决定其降解速率，不稳定残基（如 Arg、Leu）使半衰期明显缩短。"},
+
+  /* ---- 第41章 再次程序化的遗传解码和翻译暂停 ---- */
+  {ch:41,q:"硒代半胱氨酸掺入蛋白质时，起重编码作用的顺式元件是",o:["mRNA 上的 SECIS 元件","启动子","poly(A) 尾","SD 序列"],a:0,e:"SECIS 元件形成特殊茎环结构，与 SBP2 等因子结合，使 UGA 被解读为硒代半胱氨酸而不是终止信号。"},
+  {ch:41,q:"翻译暂停（translational pausing）的生物学意义包括",o:["为新生肽链折叠、信号肽识别等共翻译过程留出时间","使所有翻译永久停止","只发生在真核生物中","与 mRNA 结构无关"],a:0,e:"核糖体在特定序列处减速，给新生肽链折叠、信号肽识别或药物作用留出时间，参与基因表达的精细调控。"},
+
+  /* ---- 第42章 原核生物的基因表达调控 ---- */
+  {ch:42,q:"乳糖操纵子在“有乳糖、无葡萄糖”时的状态是",o:["高水平转录","完全不转录","低水平转录且不可诱导","永久关闭"],a:0,e:"乳糖使阻遏蛋白失活，同时葡萄糖缺乏使 cAMP 升高、CAP-cAMP 复合物激活转录，两者共同导致高水平表达。"},
+  {ch:42,q:"色氨酸操纵子的衰减子（弱化子）调控发生在",o:["转录终止水平","DNA 复制水平","翻译起始水平","DNA 重排水平"],a:0,e:"前导序列可形成终止子或抗终止子结构，取决于色氨酸-tRNA 的丰度，从而实现转录提前终止的精细调节。"},
+  {ch:42,q:"CAP-cAMP 对乳糖操纵子的作用是",o:["正调控，促进转录","负调控，抑制转录","没有作用","直接降解 mRNA"],a:0,e:"CAP-cAMP 结合于启动子上游并增强 RNA 聚合酶的结合，属正调控；阻遏蛋白则起负调控作用。"},
+  {ch:42,q:"严紧反应中，氨基酸缺乏时细菌大量合成",o:["ppGpp，抑制 rRNA 合成","cAMP，促进 rRNA 合成","ATP，促进翻译","pppA，激活转录"],a:0,e:"空载 tRNA 进入核糖体 A 位触发 RelA 合成 ppGpp，ppGpp 抑制 rRNA 等稳定 RNA 的转录，以节省资源应对饥饿。"},
+
+  /* ---- 第43章 真核生物的基因表达调控 ---- */
+  {ch:43,q:"组蛋白乙酰化通常导致",o:["染色质结构松弛、转录激活","转录被抑制","DNA 甲基化增强","组蛋白被降解"],a:0,e:"组蛋白乙酰转移酶（HAT）中和赖氨酸的正电荷，削弱组蛋白与 DNA 的结合，使染色质开放、利于转录；去乙酰化则相反。"},
+  {ch:43,q:"哺乳动物 DNA 甲基化通常发生在",o:["CpG 岛中胞嘧啶的 5 位碳","腺嘌呤的 N6 位","鸟嘌呤的 N7 位","胸腺嘧啶的 5 位碳"],a:0,e:"DNA 甲基转移酶在 CpG 二核苷酸的胞嘧啶 5 位加上甲基，形成 5-甲基胞嘧啶，一般与基因沉默相关。"},
+  {ch:43,q:"增强子的特点是",o:["可远距离作用，且与方向无关","必须紧邻启动子上游","只存在于原核生物","必须与启动子序列重叠"],a:0,e:"增强子通过 DNA 环化与启动子接触，位置和方向可变，作用距离可达数千碱基，是典型的顺式作用元件。"},
+  {ch:43,q:"miRNA 发挥调控作用的主要方式是",o:["与靶 mRNA 互补结合，抑制翻译或促进其降解","直接切割 DNA","抑制转录因子的合成","改变组蛋白修饰"],a:0,e:"miRNA 组装进 RISC，与靶 mRNA 的 3′UTR 部分互补配对，抑制翻译或促进 mRNA 降解，属于转录后水平调控。"},
+
+  /* ---- 第44章 重组DNA技术 ---- */
+  {ch:44,q:"Ⅱ 型限制性内切酶的作用特点是",o:["识别特定回文序列并在固定位置切割双链 DNA","随机切割 DNA","只切割单链 DNA","把 DNA 片段连接起来"],a:0,e:"Ⅱ 型限制酶识别特定回文序列（如 EcoRI 的 GAATTC）并在固定位置切割，产生黏性末端或平末端，是基因克隆的基本工具。"},
+  {ch:44,q:"PCR 反应的基本步骤依次是",o:["变性、退火、延伸","退火、变性、延伸","延伸、变性、退火","变性、延伸、退火"],a:0,e:"高温变性解链（约 95 ℃）→ 引物退火（约 55 ℃）→ Taq DNA 聚合酶延伸（约 72 ℃），循环往复实现指数扩增。"},
+  {ch:44,q:"蓝白斑筛选中，重组质粒转化菌形成白色菌落的原因是",o:["lacZ 基因被外源片段插入而失活","质粒完全丢失","菌体死亡","表达了荧光蛋白"],a:0,e:"外源片段插入 pUC 系列质粒的多克隆位点后破坏 lacZ′，菌落不能水解 X-gal 而呈白色；空载体转化菌形成蓝色菌落。"},
+  {ch:44,q:"CRISPR-Cas9 系统切割 DNA 依赖于",o:["sgRNA 引导并识别 PAM 序列","抗原抗体识别","RNA 聚合酶","DNA 连接酶"],a:0,e:"Cas9 在 sgRNA 引导下识别靶序列，并要求紧邻靶序列的 PAM（如 NGG），在 PAM 上游切割双链造成双链断裂。"},
+
+  /* ================= 补充题（第 1—22 章） ================= */
+  {ch:1,q:"下列氨基酸中侧链含羟基、可作为蛋白激酶磷酸化位点的是",o:["丝氨酸","丙氨酸","苯丙氨酸","赖氨酸"],a:0,e:"Ser、Thr、Tyr 侧链含羟基，其 —OH 可被蛋白激酶磷酸化，是细胞内信号转导和酶活性调节最常见的共价修饰位点。"},
+  {ch:1,q:"蛋白质中能形成二硫键的氨基酸是",o:["半胱氨酸","甲硫氨酸","丝氨酸","谷氨酰胺"],a:0,e:"两个半胱氨酸的巯基（—SH）氧化生成胱氨酸的二硫键（—S—S—），对稳定蛋白质的三级结构和四级结构起重要作用。甲硫氨酸含硫但不含巯基。"},
+
+  {ch:2,q:"关于反平行 β 折叠的结构特征，正确的是",o:["相邻残基的侧链交替分布在片层平面的两侧","肽链只有一种走向","主要靠二硫键维持","不能出现在球状蛋白内部"],a:0,e:"β 折叠中肽链近乎完全伸展，相邻残基侧链交替朝向片层两侧，避免空间冲突；反平行 β 折叠的氢键更平行、更稳定。二硫键并非维持二级结构的键。"},
+  {ch:2,q:"蛋白质的四级结构是指",o:["亚基的种类、数目、空间排布及相互作用","氨基酸的排列顺序","α 螺旋与 β 折叠的排布","侧链基团的空间取向"],a:0,e:"四级结构描述由两条以上独立肽链（亚基）通过非共价键缔合成的寡聚体，包括亚基种类、数量、空间位置和相互作用方式。氨基酸顺序是一级结构。"},
+
+  {ch:3,q:"肌红蛋白的氧解离曲线呈双曲线，说明",o:["它与氧的结合无协同效应","存在正协同效应","存在负协同效应","与氧的结合不可逆"],a:0,e:"肌红蛋白是单链蛋白，只有一个血红素，不存在亚基间协同作用，故曲线为双曲线；血红蛋白有四个亚基，呈 S 形曲线，体现正协同效应。"},
+  {ch:3,q:"抗体与抗原特异性结合的部位位于",o:["轻链和重链的可变区","重链恒定区","铰链区","Fc 段"],a:0,e:"抗体的抗原结合部位由轻链和重链各自的三个高变区（CDR）共同构成，位于可变区顶端，形成与抗原表位互补的构象。"},
+
+  {ch:4,q:"用不同饱和度硫酸铵使蛋白质分级沉淀，其原理属于",o:["盐析","盐溶","等电点沉淀","有机溶剂变性沉淀"],a:0,e:"高浓度中性盐竞争水分子、破坏蛋白表面的水化层并中和电荷，使蛋白质聚集沉淀，即盐析。盐析一般不引起变性，可复溶。"},
+  {ch:4,q:"测定蛋白质 N 端氨基酸的经典化学方法是",o:["Edman 降解法","双缩脲法","SDS-PAGE","凝胶过滤"],a:0,e:"Edman 试剂异硫氰酸苯酯（PITC）与 N 端氨基定量结合，酸性条件下逐一释放并鉴定 PTH-氨基酸，可连续测定序列；双缩脲法用于定量，SDS-PAGE 测分子量。"},
+
+  {ch:5,q:"脱氧核糖与核糖的结构差别在于",o:["2′ 位有无羟基","3′ 位有无羟基","5′ 位有无磷酸","所含碱基种类"],a:0,e:"核糖 2′ 位为羟基，脱氧核糖 2′ 位为氢。这一差别使 DNA 更稳定（不易被碱水解），也是 DNA 与 RNA 在化学性质上的关键区别。"},
+  {ch:5,q:"被称为细胞通用能量货币的核苷酸是",o:["ATP","GTP","UTP","CTP"],a:0,e:"ATP 水解释放自由能驱动绝大多数需能反应，是通用能量货币；UTP 参与糖原合成，CTP 参与磷脂合成，GTP 参与翻译和信号转导。"},
+
+  {ch:6,q:"真核生物核糖体大亚基（60S）含有的 rRNA 是",o:["28S、5.8S 和 5S","18S","16S","23S 和 5S"],a:0,e:"真核 80S 核糖体由 60S（28S+5.8S+5S 及蛋白）和 40S（18S 及蛋白）组成；原核 70S 由 50S（23S+5S）和 30S（16S）组成。"},
+  {ch:6,q:"DNA 形成超螺旋结构的主要意义是",o:["使 DNA 更紧密并参与复制、转录的调节","增加碱基对数目","改变碱基序列","使 DNA 永久保持单链"],a:0,e:"超螺旋是双螺旋进一步盘绕的构象，可大幅压缩 DNA 长度，同时负超螺旋有利于双链局部解开，参与复制起始和转录调控。"},
+
+  {ch:7,q:"判断 DNA 制品纯度最常用的吸光度比值是",o:["A260/A280","A280/A260","A230/A260","A320/A260"],a:0,e:"纯 DNA 的 A260/A280 约为 1.8，RNA 约为 2.0；比值明显偏低说明蛋白质污染，偏高说明 RNA 污染。"},
+  {ch:7,q:"DNA 的复性（退火）是指",o:["变性 DNA 在适当条件下重新恢复双螺旋","双链 DNA 解成单链","DNA 被核酸酶降解","碱基序列发生改变"],a:0,e:"复性指两条互补单链在温度缓慢降低、盐浓度合适时重新配对成双螺旋，是分子杂交、PCR 退火的理论基础。"},
+
+  {ch:8,q:"酶与一般催化剂相比，最重要的特点是",o:["高度专一性和极高的催化效率","不改变反应的平衡常数","用量少而可反复使用","只能催化放能反应"],a:0,e:"酶与一般催化剂一样都不改变平衡常数、都降低活化能、用量少；其独特之处在于专一性极强，且催化效率比非催化反应高 10^7～10^13 倍。"},
+  {ch:8,q:"酶的必需基团包括",o:["结合基团和催化基团","仅催化基团","仅辅酶分子","仅金属离子"],a:0,e:"必需基团分为与底物结合的结合基团和直接参与催化的催化基团，二者可位于活性中心，也可在活性中心之外维持酶的空间构象。"},
+
+  {ch:9,q:"反竞争性抑制的动力学特点是",o:["表观 Km 减小、Vmax 降低","Km 增大、Vmax 不变","Km 不变、Vmax 降低","Km 与 Vmax 均不变"],a:0,e:"反竞争性抑制剂只与 ES 复合物结合，使有效酶量减少且表观 Km 下降，故双倒数图中两条平行线，Km 与 Vmax 同比例降低。"},
+  {ch:9,q:"当底物浓度远大于 Km 时，酶促反应速度接近于",o:["Vmax","Vmax/2","零","Km"],a:0,e:"由米氏方程 v=Vmax[S]/(Km+[S])，当 [S]≫Km 时 Km 可忽略，v≈Vmax，此时酶被底物饱和，反应呈零级。"},
+
+  {ch:10,q:"酶催化中的共价催化是指",o:["酶与底物形成不稳定的共价中间物","酶与底物形成氢键","金属离子与底物配位","疏水口袋对底物的排斥"],a:0,e:"共价催化中酶以亲核基团攻击底物形成共价中间物，降低反应活化能，反应后共价键水解恢复游离酶，如丝氨酸蛋白酶—酰基酶中间物。"},
+  {ch:10,q:"羧肽酶 A 催化肽链 C 端水解时依赖的金属离子是",o:["Zn2+","Mg2+","Fe2+","Cu2+"],a:0,e:"羧肽酶 A 含一个催化性 Zn2+，与 His、Glu 及底物羰基配位，极化肽键羰基碳，便于亲核水分子攻击。"},
+
+  {ch:11,q:"锤头型核酶的作用是",o:["在特定位点切割 RNA","合成 DNA","水解蛋白质","连接两个 RNA 片段"],a:0,e:"锤头核酶由保守催化核心和茎环结构组成，在 NUX 序列处切割 RNA，其催化活性依赖 Mg2+，已被用于特异性沉默靶基因。"},
+  {ch:11,q:"核酶的发现最重要的意义在于说明",o:["RNA 既能储存遗传信息又具有催化功能","RNA 不能形成高级结构","蛋白质是唯一的催化剂","DNA 才是催化剂"],a:0,e:"核酶证明 RNA 同时具备信息携带与催化能力，为 RNA 世界假说提供依据，也说明酶不一定是蛋白质。"},
+
+  {ch:12,q:"酶活性共价修饰调节中最常见、最迅速的方式是",o:["磷酸化与去磷酸化","甲基化","乙酰化","糖基化"],a:0,e:"蛋白激酶催化 ATP 的 γ-磷酸基转移到 Ser/Thr/Tyr 残基，磷酸酶逆转，级联放大效应使调节快速、可逆、灵敏。"},
+  {ch:12,q:"反馈抑制是指",o:["代谢途径的终产物抑制该途径第一个酶","底物浓度过高抑制酶","酶被蛋白酶降解","辅酶不足使酶失活"],a:0,e:"终产物积累后结合途径第一个关键酶（变构位点）使其活性下降，避免产物过量，是最经济的调节方式。"},
+
+  {ch:13,q:"酶的比活力是指",o:["每毫克蛋白所含的酶活力单位数","单位体积中的酶活力单位数","酶促反应的最大速度","酶的米氏常数"],a:0,e:"比活力＝活力单位/mg 蛋白，反映酶的纯度，是酶纯化过程中判断纯化效果的核心指标。"},
+  {ch:13,q:"保存酶制剂时最合适的条件是",o:["低温、避光、适宜 pH，必要时加保护剂","高温灭菌后密封","强酸条件下冷藏","反复冻融"],a:0,e:"酶是蛋白质，怕热、怕极端 pH、怕反复冻融和剧烈振荡。常用 4 ℃ 或 −20 ℃、中性缓冲液、加甘油或底物保护。"},
+
+  {ch:14,q:"维生素 B12 缺乏最典型的临床表现是",o:["巨幼红细胞性贫血并伴神经症状","坏血病","夜盲症","佝偻病"],a:0,e:"B12 参与甲硫氨酸合成酶反应（与叶酸代谢偶联）和甲基丙二酰 CoA 变位酶反应，缺乏导致 DNA 合成受阻及髓鞘损伤。"},
+  {ch:14,q:"维生素 K 的主要生化功能是",o:["作为 γ-羧化酶辅因子参与凝血因子等蛋白的修饰","清除自由基","构成视紫红质","促进肠道钙吸收"],a:0,e:"维生素 K 是维生素 K 依赖型 γ-羧化酶的辅因子，使凝血酶原等 gla 蛋白的谷氨酸残基羧化，从而结合 Ca2+ 并定位于磷脂膜。"},
+
+  {ch:15,q:"葡萄糖的 α 型与 β 型异头物的区别在于",o:["C1 位半缩醛羟基的构型","碳原子数目","是否含醛基","分子量"],a:0,e:"开链葡萄糖成环后 C1 成为新的手性中心（异头碳），羟基向下为 α、向上为 β，二者在水中可通过开链形式相互转变（变旋）。"},
+  {ch:15,q:"下列糖胺聚糖中不含硫酸基的是",o:["透明质酸","硫酸软骨素","肝素","硫酸角质素"],a:0,e:"透明质酸由葡萄糖醛酸和 N-乙酰葡糖胺二糖重复构成，不带硫酸基；其余几种均含硫酸基，故透明质酸黏度大、分布广。"},
+
+  {ch:16,q:"膜内在蛋白与脂双层结合的主要方式是",o:["跨膜疏水区与脂双层疏水尾部相互作用","通过糖链锚定在膜外","靠静电吸附在膜表面","靠氢键附着于膜外侧"],a:0,e:"膜内在（整合）蛋白含一段或数段疏水 α 螺旋跨越脂双层，需去垢剂才能从膜上溶出；膜周边蛋白才靠静电和氢键附着于膜表面。"},
+  {ch:16,q:"协助扩散与主动运输的共同点是",o:["都需要膜蛋白参与","都消耗 ATP","都逆浓度梯度运输","都可被简单扩散替代"],a:0,e:"两者都属于膜蛋白介导的转运。协助扩散顺浓度梯度、不耗能；主动运输逆浓度梯度、需消耗能量，但二者都不能由简单扩散替代。"},
+
+  {ch:17,q:"下列物质中不属于第二信使的是",o:["肾上腺素","cAMP","IP3","Ca2+"],a:0,e:"肾上腺素是激素本身，属第一信使；cAMP、cGMP、IP3、DAG、Ca2+ 等在细胞内传递信号，属第二信使。"},
+  {ch:17,q:"G 蛋白被激活的关键事件是",o:["Gα 亚基结合 GTP 并与 Gβγ 分离","Gα 亚基水解 ATP","胞内 cAMP 升高","G 蛋白被磷酸化"],a:0,e:"配体激活受体后，受体促使 Gα 上 GDP 换成 GTP，Gα 与 Gβγ 解离并调节效应器（如腺苷酸环化酶），随后 Gα 内在 GTPase 水解 GTP 而失活。"},
+
+  {ch:18,q:"合成代谢通常需要的还原力是",o:["NADPH","NADH","FADH2","ATP"],a:0,e:"NADPH 主要来自磷酸戊糖途径，为脂肪酸、胆固醇等还原性合成提供氢；NADH 主要经呼吸链氧化产能。"},
+  {ch:18,q:"一条代谢途径的限速步骤通常位于",o:["途径的起始或不可逆反应，由关键酶催化","途径的最后一步","途径中所有反应","没有规律"],a:0,e:"限速步骤多由别构酶或共价修饰酶催化，处于途径的起始或不可逆分支点，是代谢调节的主要作用位点。"},
+
+  {ch:19,q:"标准自由能变化与平衡常数的关系是",o:["ΔG°′ = −RT ln K′eq","ΔG°′ = RT ln K′eq","二者无关","ΔG°′ = K′eq"],a:0,e:"由 ΔG°′ = −RT ln K′eq 可知，K′eq>1 时 ΔG°′<0，反应自发；K′eq<1 时 ΔG°′>0，反应需供能。"},
+  {ch:19,q:"磷酸肌酸在肌肉中的主要作用是",o:["作为高能磷酸基团的暂时储存形式快速再生 ATP","直接为收缩供能","参与蛋白质合成","缓冲细胞内 pH"],a:0,e:"肌酸激酶催化磷酸肌酸+ADP ⇌ 肌酸+ATP，在运动开始瞬间快速补充 ATP，故磷酸肌酸被称为能量缓冲库。"},
+
+  {ch:20,q:"呼吸链中电子传递的最终受体是",o:["O2","NAD+","泛醌","细胞色素 c"],a:0,e:"电子经复合体 I～IV 逐级传递，最终由细胞色素 c 氧化酶（复合体 IV）交给分子氧生成水，故氧是最终电子受体。"},
+  {ch:20,q:"经苹果酸-天冬氨酸穿梭把胞质 NADH 的电子送入线粒体，可产生的 ATP 数为",o:["2.5","1.5","1","3"],a:0,e:"该穿梭把还原当量交给线粒体基质 NAD+，经复合体 I 进入呼吸链，P/O 为 2.5；甘油磷酸穿梭经复合体 II 进入，仅得 1.5 个 ATP。"},
+
+  {ch:21,q:"胃蛋白酶的最适 pH 约为",o:["1.5～2","7.0","8.5","10"],a:0,e:"胃蛋白酶由胃壁细胞分泌的盐酸激活，最适 pH 约 1.5～2，进入小肠后 pH 升高即失活；胰蛋白酶等则适于弱碱性环境。"},
+  {ch:21,q:"脂肪消化吸收后主要经淋巴途径运输的形式是",o:["乳糜微粒","低密度脂蛋白","高密度脂蛋白","极低密度脂蛋白"],a:0,e:"小肠黏膜细胞重新合成的甘油三酯与载脂蛋白组装成乳糜微粒，经淋巴管进入血液循环，是外源性脂质的运输形式。"},
+
+  {ch:22,q:"糖酵解中第一个产生 ATP 的底物水平磷酸化反应由哪个酶催化",o:["磷酸甘油酸激酶","己糖激酶","丙酮酸激酶","醛缩酶"],a:0,e:"1,3-二磷酸甘油酸 + ADP → 3-磷酸甘油酸 + ATP，由磷酸甘油酸激酶催化，是糖酵解中第一次底物水平磷酸化。"},
+  {ch:22,q:"与己糖激酶相比，肝内葡萄糖激酶的特点是",o:["Km 值高、不受 6-磷酸葡萄糖抑制、受胰岛素诱导","Km 值低、专一性更强","只在肌肉中表达","催化产物是果糖-6-磷酸"],a:0,e:"葡萄糖激酶（己糖激酶 IV）Km 高（约 10 mmol/L），亲和力低，不被 6-磷酸葡萄糖抑制，餐后高血糖时才高效工作，有利于肝脏摄取葡萄糖。"},
+
+  /* ================= 补充题（第 23—44 章） ================= */
+  {ch:23,q:"三羧酸循环中唯一的底物水平磷酸化反应由哪个酶催化",o:["琥珀酰 CoA 合成酶","柠檬酸合酶","异柠檬酸脱氢酶","苹果酸脱氢酶"],a:0,e:"琥珀酰 CoA + GDP（或 ADP）+ Pi → 琥珀酸 + GTP（ATP）+ CoA，由琥珀酰 CoA 合成酶催化，是高能硫酯键能量转为磷酸键的过程。"},
+  {ch:23,q:"乙酰 CoA 不能净转变为葡萄糖，主要原因是",o:["丙酮酸脱氢酶反应不可逆，且循环中两次氧化脱羧丢失碳原子","乙酰 CoA 对糖异生酶有毒性","细胞内缺少 ATP","缺少转氨酶"],a:0,e:"丙酮酸→乙酰 CoA 的反应不可逆，且乙酰 CoA 进入 TCA 后以 2 个 CO2 形式丢失两个碳，无法净生成草酰乙酸，故脂肪酸不能净糖异生。"},
+
+  {ch:24,q:"红细胞中磷酸戊糖途径最重要的生理意义是",o:["提供 NADPH 以维持谷胱甘肽的还原状态","提供大量 ATP","生成乳酸","合成糖原"],a:0,e:"红细胞缺乏线粒体，NADPH 用于谷胱甘肽还原酶体系，保护膜蛋白和血红蛋白免受氧化损伤，缺乏 G6PD 可引起溶血性贫血。"},
+  {ch:24,q:"磷酸戊糖途径氧化相产生的第一个产物是",o:["6-磷酸葡萄糖酸内酯","5-磷酸核酮糖","5-磷酸核糖","3-磷酸甘油醛"],a:0,e:"G6P 由 G6PD 催化脱氢生成 6-磷酸葡萄糖酸内酯，再水解为 6-磷酸葡萄糖酸并氧化脱羧生成 5-磷酸核酮糖。"},
+
+  {ch:25,q:"糖异生途径的关键限速酶是",o:["果糖二磷酸酶-1","磷酸果糖激酶-1","己糖激酶","丙酮酸激酶"],a:0,e:"果糖-1,6-二磷酸→果糖-6-磷酸由果糖二磷酸酶-1 催化，绕过糖酵解不可逆步骤，是糖异生最主要的调节位点，受 AMP 和果糖-2,6-二磷酸抑制。"},
+  {ch:25,q:"下列氨基酸中不能作为糖异生原料的是",o:["亮氨酸","丙氨酸","谷氨酸","天冬氨酸"],a:0,e:"亮氨酸和赖氨酸是纯生酮氨基酸，其碳骨架只能生成酮体或乙酰 CoA，不能净生成葡萄糖；其余生糖或生糖兼生酮氨基酸可以。"},
+
+  {ch:26,q:"光合作用中 ATP 和 NADPH 生成的部位是",o:["类囊体膜","叶绿体基质","叶绿体外膜","细胞质基质"],a:0,e:"光反应在类囊体膜上进行，通过光系统、电子传递链和 ATP 合酶建立质子梯度，生成 ATP 与 NADPH；暗反应在基质中进行。"},
+  {ch:26,q:"光呼吸的起始反应由哪种酶的哪种活性催化",o:["RubisCO 的加氧活性","PEP 羧化酶的羧化活性","丙酮酸激酶","碳酸酐酶"],a:0,e:"RubisCO 兼具羧化与加氧活性，O2 浓度高时催化 RuBP 加氧生成 2-磷酸乙醇酸，进入光呼吸途径消耗能量和碳。"},
+
+  {ch:27,q:"糖原合酶催化形成的糖苷键是",o:["α-1,4 糖苷键","α-1,6 糖苷键","β-1,4 糖苷键","α-1,2 糖苷键"],a:0,e:"糖原合酶把 UDP-葡萄糖的葡萄糖基转移到糖原非还原端，形成 α-1,4 键延长直链；分支酶再形成 α-1,6 分支点。"},
+  {ch:27,q:"肌糖原不能直接补充血糖，是因为肌肉中缺乏",o:["葡萄糖-6-磷酸酶","糖原磷酸化酶","磷酸葡萄糖变位酶","脱支酶"],a:0,e:"肌糖原分解生成 G6P 后进入糖酵解供自身收缩使用；肝脏有葡萄糖-6-磷酸酶，可水解出游离葡萄糖释放入血。"},
+
+  {ch:28,q:"酮体包括的三种化合物是",o:["乙酰乙酸、β-羟丁酸和丙酮","仅丙酮","乳酸、丙酮酸和乙酰乙酸","草酰乙酸和柠檬酸"],a:0,e:"酮体在肝线粒体内由乙酰 CoA 生成，肝外组织（脑、心、骨骼肌）可利用，长期饥饿时为脑提供重要能源。"},
+  {ch:28,q:"合成甘油三酯时，3-磷酸甘油主要由何而来",o:["磷酸二羟丙酮还原生成","直接来自食物脂肪","由脂肪酸活化生成","由胆固醇转变"],a:0,e:"糖酵解产生的磷酸二羟丙酮在 3-磷酸甘油脱氢酶作用下还原为 3-磷酸甘油，再与脂酰 CoA 酯化生成甘油三酯。"},
+
+  {ch:29,q:"1 分子软脂酸（16C）彻底氧化净生成 ATP 的数目是",o:["106","129","108","38"],a:0,e:"软脂酸需 7 轮 β 氧化，产生 7 个 FADH2、7 个 NADH 和 8 个乙酰 CoA：7×1.5+7×2.5+8×10=106，再减去活化消耗的 2 个高能键。"},
+  {ch:29,q:"酮体生成的限速酶是",o:["HMG-CoA 合酶","HMG-CoA 还原酶","β-酮脂酰硫解酶","乙酰 CoA 羧化酶"],a:0,e:"乙酰乙酰 CoA 与乙酰 CoA 缩合生成 HMG-CoA 由 HMG-CoA 合酶催化，是酮体生成的限速步骤；HMG-CoA 还原酶则是胆固醇合成的限速酶。"},
+
+  {ch:30,q:"胆固醇生物合成的全部碳原子来自",o:["乙酰 CoA","丙酮酸","葡萄糖","脂肪酸"],a:0,e:"胆固醇合成的原料是乙酰 CoA，经甲羟戊酸、异戊烯焦磷酸、鲨烯等中间物最终形成 27 碳的胆固醇，合成过程需大量 NADPH 和 ATP。"},
+  {ch:30,q:"他汀类药物降低血胆固醇的机制是",o:["抑制 HMG-CoA 还原酶","抑制肠道胆固醇吸收","促进胆汁酸排出","直接激活 LDL 受体"],a:0,e:"他汀类结构与 HMG-CoA 相似，竞争性抑制胆固醇合成限速酶 HMG-CoA 还原酶，使肝内胆固醇下降并上调 LDL 受体，加速清除血中 LDL。"},
+
+  {ch:31,q:"尿素循环中氨甲酰磷酸合成酶 I 的变构激活剂是",o:["N-乙酰谷氨酸","ATP","柠檬酸","cAMP"],a:0,e:"CPS-I 位于线粒体，催化氨与 CO2 合成氨甲酰磷酸，必须有 N-乙酰谷氨酸激活；精氨酸可促进 NAG 生成，从而加速尿素合成。"},
+  {ch:31,q:"下列属于纯生酮氨基酸的是",o:["亮氨酸和赖氨酸","丙氨酸和谷氨酸","天冬氨酸和谷氨酰胺","丝氨酸和甘氨酸"],a:0,e:"亮氨酸、赖氨酸只能生成乙酰 CoA 或乙酰乙酸，属纯生酮氨基酸；异亮氨酸、苯丙氨酸、酪氨酸、色氨酸为生糖兼生酮。"},
+
+  {ch:32,q:"嘧啶核苷酸从头合成与嘌呤核苷酸从头合成的重要区别是",o:["先合成嘧啶环，再与 PRPP 结合","先与 PRPP 结合再成环","不需要 PRPP","不消耗 ATP"],a:0,e:"嘌呤合成是在 PRPP 上逐步搭建嘌呤环；嘧啶则先由氨甲酰磷酸与天冬氨酸形成乳清酸环，再与 PRPP 缩合生成 UMP。"},
+  {ch:32,q:"5-氟尿嘧啶作为抗肿瘤药物的主要作用机制是",o:["其代谢物抑制胸苷酸合酶，阻断 dTMP 合成","直接抑制 DNA 聚合酶","破坏核糖体结构","抑制拓扑异构酶"],a:0,e:"5-FU 转变为 FdUMP 后与胸苷酸合酶及四氢叶酸形成稳定三元复合物，阻断 dTMP 生成，使 DNA 合成受阻。"},
+
+  {ch:33,q:"大肠杆菌复制起始时识别 oriC 的蛋白是",o:["DnaA","DnaB","DnaG","SSB"],a:0,e:"DnaA 识别并结合复制起点 oriC 的重复序列，打开双链；DnaB 是解旋酶，DnaG 是引物酶，SSB 保护单链区。"},
+  {ch:33,q:"拓扑异构酶在 DNA 复制中的主要作用是",o:["消除复制叉前方的超螺旋、解除缠绕","合成 RNA 引物","连接冈崎片段","水解 RNA 引物"],a:0,e:"复制叉推进产生正超螺旋张力，拓扑异构酶 I 切一条链、II（旋转酶）切两条链并改变连接数，使复制叉得以继续前进。"},
+
+  {ch:34,q:"DNA 中嘌呤被嘧啶取代的突变类型称为",o:["颠换","转换","缺失","插入"],a:0,e:"同类碱基之间（嘌呤↔嘌呤、嘧啶↔嘧啶）的替换为转换；嘌呤与嘧啶之间的替换为颠换。两者统称点突变。"},
+  {ch:34,q:"SOS 修复最突出的特点是",o:["属易错修复，容错性高但会引入突变","完全无误地修复损伤","只修复紫外线造成的损伤","不消耗能量"],a:0,e:"DNA 严重损伤时，RecA 激活 LexA 自水解，诱导 UmuC/UmuD 等蛋白，以低保真度跨越损伤合成，细胞得以存活但突变率升高。"},
+
+  {ch:35,q:"λ 噬菌体 DNA 整合到大肠杆菌染色体上的过程属于",o:["位点特异性重组","同源重组","转座作用","DNA 复制"],a:0,e:"λ 整合酶识别噬菌体 attP 与细菌 attB 的特定位点，二者交叉重组完成整合，不依赖长段同源序列，属位点特异性重组。"},
+  {ch:35,q:"转座子发生转座最可能造成的后果是",o:["基因失活、重排或携带耐药基因扩散","只增加 DNA 总量而无影响","只影响 RNA 不影响 DNA","使染色体数目加倍"],a:0,e:"转座子插入可中断基因造成失活，也可引起缺失、倒位；复合转座子两端带插入序列，可携带耐药基因在质粒和染色体间转移。"},
+
+  {ch:36,q:"大肠杆菌 ρ 因子依赖型终止中，ρ 因子的作用是",o:["识别新生 RNA 上的终止信号并促使 RNA 聚合酶解离","识别启动子并招募聚合酶","合成 RNA 引物","为 mRNA 加帽"],a:0,e:"ρ 因子是六聚体 ATP 依赖的解旋酶，沿新生 RNA 5′→3′ 移动，追上暂停的聚合酶后解开 RNA-DNA 杂交区，释放转录产物。"},
+  {ch:36,q:"真核生物 RNA 聚合酶 III 的转录产物包括",o:["tRNA 和 5S rRNA","mRNA 前体","45S rRNA 前体","线粒体 mRNA"],a:0,e:"Pol I 转录 rRNA 大前体，Pol II 转录 mRNA 前体及多数 snRNA，Pol III 转录 tRNA、5S rRNA 等小分子 RNA。"},
+
+  {ch:37,q:"真核 mRNA 前体剪接过程中形成套索结构的部分是",o:["被切除的内含子","外显子","5′ 帽子","poly(A) 尾"],a:0,e:"剪接时分支点腺苷酸的 2′-OH 攻击 5′ 剪接位点，使内含子 5′ 端与分支点相连形成套索，随后两个外显子连接。"},
+  {ch:37,q:"真核 rRNA 前体的加工主要发生在",o:["核仁","细胞质基质","线粒体","内质网腔"],a:0,e:"rRNA 基因成簇位于核仁组织区，45S 前体在核仁中经甲基化、剪切加工为 18S、5.8S、28S，并与核糖体蛋白组装成核糖体亚基。"},
+
+  {ch:38,q:"逆转录病毒的前病毒是指",o:["整合到宿主基因组中的双链 DNA 形式","病毒颗粒中的单链 RNA","病毒外壳蛋白","游离于细胞质的质粒"],a:0,e:"逆转录病毒 RNA 经逆转录酶生成双链 DNA，再由整合酶插入宿主染色体，此整合状态称前病毒，可随宿主复制长期存在。"},
+  {ch:38,q:"RNA 病毒复制其基因组所必需的酶是",o:["RNA 依赖的 RNA 聚合酶","DNA 依赖的 DNA 聚合酶","逆转录酶","DNA 连接酶"],a:0,e:"RNA 病毒基因组复制由病毒编码的 RdRp 催化，该酶无校对功能，故 RNA 病毒突变率高、易产生变异株。"},
+
+  {ch:39,q:"氨酰-tRNA 合成酶的核心功能是",o:["使氨基酸与对应 tRNA 正确连接，保证翻译的专一性","催化肽键形成","合成 tRNA","水解 mRNA"],a:0,e:"该酶通过氨基酸活化（生成氨酰腺苷酸）和校对两步，确保每种氨基酸只与对应 tRNA 结合，是遗传信息准确传递的关键。"},
+  {ch:39,q:"原核生物翻译延长阶段三个步骤的正确顺序是",o:["进位、成肽、转位","转位、进位、成肽","成肽、进位、转位","进位、转位、成肽"],a:0,e:"氨酰-tRNA 进入 A 位（进位），肽酰转移酶形成肽键（成肽），核糖体沿 mRNA 移动一个密码子使肽酰-tRNA 转到 P 位（转位）。"},
+
+  {ch:40,q:"溶酶体酶定向分拣的标志是",o:["6-磷酸甘露糖","信号肽","核定位信号","KDEL 序列"],a:0,e:"高尔基体中 GlcNAc 磷酸转移酶识别溶酶体酶的三维信号，在其甘露糖上加上 6-磷酸，被 M6P 受体识别后经囊泡运往溶酶体。"},
+  {ch:40,q:"蛋白质 N-连接糖基化的主要场所是",o:["内质网和高尔基体","细胞核","线粒体基质","溶酶体腔"],a:0,e:"N-糖链在内质网中先以多萜醇载体组装并转移至 Asn 残基，随后在高尔基体中修剪和延伸；O-糖基化主要在高尔基体完成。"},
+
+  {ch:41,q:"−1 程序性核糖体移码在病毒中最常见的用途是",o:["由同一条 mRNA 表达不同的蛋白质，实现基因表达调控","提高翻译准确性","修复 DNA 损伤","促进 mRNA 剪接"],a:0,e:"如 HIV gag-pol 通过 −1 移码使 pol 与 gag 融合表达，从而按比例产生逆转录酶等非结构蛋白，是病毒压缩基因组的策略。"},
+  {ch:41,q:"翻译终止密码子的通读（readthrough）会导致",o:["蛋白质 C 端延长一段额外肽段","完全不产生蛋白质","翻译提前终止","对产物没有影响"],a:0,e:"当终止密码子被近似的同义 tRNA 误读时，翻译继续到下一个终止信号，产生 C 端延长的蛋白，是天然条件下产生蛋白异质性的机制之一。"},
+
+  {ch:42,q:"乳糖操纵子的三个结构基因是",o:["lacZ、lacY、lacA","lacI 及两个未知基因","lacZ、lacI、CAP","lacO1、lacO2、lacO3"],a:0,e:"lacZ 编码 β-半乳糖苷酶，lacY 编码乳糖通透酶，lacA 编码半乳糖苷乙酰转移酶；lacI 是调节基因，lacO 是操纵基因。"},
+  {ch:42,q:"色氨酸操纵子发挥阻遏作用时结合的辅阻遏物是",o:["色氨酸","乳糖","cAMP","葡萄糖"],a:0,e:"色氨酸操纵子的阻遏蛋白（trpR 产物）本身无活性，与色氨酸结合后构象改变才能结合操纵基因，故色氨酸为共阻遏物。"},
+
+  {ch:43,q:"下列不属于真核基因转录调控顺式作用元件的是",o:["转录因子","启动子","增强子","沉默子"],a:0,e:"顺式元件是 DNA 上的序列（启动子、增强子、沉默子、绝缘子）；转录因子是蛋白质，属反式作用因子。"},
+  {ch:43,q:"组蛋白甲基化对基因转录的影响是",o:["取决于修饰位点，既可激活也可抑制转录","总是激活转录","总是抑制转录","对转录没有影响"],a:0,e:"H3K4me3 常标记活跃转录的启动子，H3K9me3 和 H3K27me3 则与异染色质化和基因沉默相关，因此是位点依赖的。"},
+
+  {ch:44,q:"构建 cDNA 文库时所用的模板是",o:["mRNA","基因组 DNA","tRNA","蛋白质"],a:0,e:"以 mRNA 为模板经逆转录酶合成第一链 cDNA，再合成第二链并克隆，cDNA 文库只含表达基因，不含内含子和调控序列。"},
+  {ch:44,q:"基因工程中常用来直观指示外源基因是否表达的报告基因是",o:["绿色荧光蛋白基因（GFP）","胰岛素基因","血红蛋白基因","淀粉酶基因"],a:0,e:"报告基因的产物易于检测且背景低，GFP 可直接在荧光显微镜下观察，lacZ、荧光素酶等也是常用报告基因。"},
+
+  /* ================= 湖南大学 338 生物化学 历年真题（客观题） ================= */
+  /* 说明：以下为公开回忆版真题原文，选项顺序与当年试卷一致，未做打乱处理。 */
+  {ch:15,sch:"湖南大学",src:"2005",q:"下列哪种糖不是还原糖",o:["D-果糖","D-半乳糖","乳糖","蔗糖"],a:3,e:"【湖南大学 2005 年真题】蔗糖由葡萄糖和果糖以 α-1,2 糖苷键连接，两个异头碳都参与成键，无游离半缩醛羟基，故为非还原糖；果糖、半乳糖、乳糖均为还原糖。"},
+  {ch:15,sch:"湖南大学",src:"2005",q:"直链淀粉和支链淀粉遇碘分别呈什么颜色",o:["黄色、紫色","蓝色、紫色","蓝色、黄色","紫色、红色"],a:1,e:"【湖南大学 2005 年真题】直链淀粉螺旋结构可容纳碘分子形成蓝色包合物；支链淀粉分支多、螺旋段短，呈紫红色（紫色）。糖原遇碘呈红褐色。"},
+  {ch:3,sch:"湖南大学",src:"2005",q:"镰刀型红细胞贫血症的病因是血红蛋白中一个氨基酸被另一个氨基酸置换，该置换是",o:["Val→Glu","Gln→Val","Glu→Val","Ala→Gln"],a:2,e:"【湖南大学 2005 年真题】β 链第 6 位谷氨酸（Glu）被缬氨酸（Val）取代，使 HbS 在脱氧状态下聚合成纤维，红细胞镰变。这是分子病的经典范例。"},
+  {ch:4,sch:"湖南大学",src:"2005",q:"目前研究蛋白质分子空间结构最常用的方法是",o:["圆二色性","X 射线衍射法","核磁共振","红外偏振"],a:1,e:"【湖南大学 2005 年真题】X 射线衍射法可解析晶体中原子级三维结构，是测定蛋白质空间结构最经典、应用最广的方法；核磁共振适于较小蛋白的溶液结构。"},
+  {ch:2,sch:"湖南大学",src:"2005",q:"形成稳定的肽链空间结构，非常重要的一点是肽键中的四个原子以及和它相邻的两个 α-碳原子处于",o:["不断扰动状态","可以相对自由转动","同一平面","随不同外界环境而变化的状态"],a:2,e:"【湖南大学 2005 年真题】肽键具有部分双键性质，C—N 键不能自由旋转，使肽键的 6 个原子（Cα1、C、O、N、H、Cα2）共处一个刚性平面，即肽平面。"},
+  {ch:1,sch:"湖南大学",src:"2005",q:"谷氨酸的 pK1（α-COOH）=2.19、pK2（α-NH3+）=9.67、pK3（R 基 COOH）=4.25，其等电点 pI 是",o:["4.25","3.22","6.96","8.93"],a:1,e:"【湖南大学 2005 年真题】酸性氨基酸 pI 取两个羧基 pKa 的平均值：(2.19+4.25)/2=3.22。"},
+  {ch:9,sch:"湖南大学",src:"2005",q:"米氏常数 Km 是一个用来度量",o:["酶和底物亲和力大小的常数","酶促反应速度大小的常数","酶被底物饱和程度的常数","酶稳定性的常数"],a:0,e:"【湖南大学 2005 年真题】Km 是反应速度达最大速度一半时的底物浓度，Km 越小表示酶与底物亲和力越大，单位与底物浓度相同。"},
+  {ch:14,sch:"湖南大学",src:"2005",q:"NAD+ 或 NADP+ 含有哪一种维生素",o:["硫胺素","吡哆醛","尼克酰胺","吡哆胺"],a:2,e:"【湖南大学 2005 年真题】NAD+、NADP+ 是尼克酰胺（维生素 PP、烟酸）的衍生物，其尼克酰胺环可逆地接受氢负离子，参与氧化还原反应。"},
+  {ch:9,sch:"湖南大学",src:"2005",q:"已知某酶的 Km 值为 0.05 mol/L，要使此酶所催化的反应速度达到最大反应速度的 80%，底物浓度应为",o:["0.4 mol/L","0.2 mol/L","0.1 mol/L","0.05 mol/L"],a:1,e:"【湖南大学 2005 年真题】由 v/Vmax=[S]/(Km+[S])=0.8，得 [S]=4Km=4×0.05=0.2 mol/L。"},
+  {ch:24,sch:"湖南大学",src:"2005",q:"磷酸戊糖途径的真正意义在于产生什么的同时产生许多中间物如核糖等",o:["NADPH","NAD+","ADP","CoASH"],a:0,e:"【湖南大学 2005 年真题】磷酸戊糖途径氧化相产生 NADPH 供还原性合成及维持谷胱甘肽还原态，非氧化相产生 5-磷酸核糖供核苷酸合成。"},
+  {ch:20,sch:"湖南大学",src:"2005",q:"生物体内 ATP 的主要来源是",o:["糖酵解","TCA 循环","磷酸戊糖途径","氧化磷酸化"],a:3,e:"【湖南大学 2005 年真题】氧化磷酸化由呼吸链电子传递驱动 ATP 合酶合成 ATP，提供体内绝大部分 ATP；TCA 循环本身只经底物水平磷酸化产生 1 个 GTP。"},
+  {ch:27,sch:"湖南大学",src:"2005",q:"糖原分解过程中磷酸化酶催化磷酸解的化学键是",o:["α-1,6 糖苷键","β-1,6 糖苷键","α-1,4 糖苷键","β-1,4 糖苷键"],a:2,e:"【湖南大学 2005 年真题】糖原磷酸化酶从非还原端逐个磷酸解 α-1,4 糖苷键生成 1-磷酸葡萄糖；α-1,6 分支点由脱支酶处理。"},
+  {ch:20,sch:"湖南大学",src:"2005",q:"各种细胞色素在呼吸链中的排列顺序是",o:["c→b→c1→aa3→O2","c→c1→b→aa3→O2","c1→c→b→aa3→O2","b→c1→c→aa3→O2"],a:3,e:"【湖南大学 2005 年真题】呼吸链中细胞色素的顺序为 b→c1→c→aa3→O2，电子经复合体 III 传给 c，再由复合体 IV 交给氧。"},
+  {ch:29,sch:"湖南大学",src:"2005",q:"线粒体基质中脂酰 CoA 脱氢酶的辅酶是",o:["FAD","NADP+","NAD+","GSSG"],a:0,e:"【湖南大学 2005 年真题】β 氧化第一步由脂酰 CoA 脱氢酶催化，辅基为 FAD，生成反-Δ2-烯脂酰 CoA；第三步 β-羟脂酰脱氢才以 NAD+ 为辅酶。"},
+  {ch:29,sch:"湖南大学",src:"2005",q:"在脂肪酸合成中，将乙酰 CoA 从线粒体内转移到细胞质中的化合物是",o:["乙酰 CoA","草酰乙酸","柠檬酸","琥珀酸"],a:2,e:"【湖南大学 2005 年真题】线粒体内乙酰 CoA 与草酰乙酸缩合成柠檬酸后经载体运出，胞质中柠檬酸裂解酶再释放出乙酰 CoA 和草酰乙酸。"},
+  {ch:29,sch:"湖南大学",src:"2005",q:"β-氧化的酶促反应顺序为",o:["脱氢、再脱氢、加水、硫解","脱氢、加水、再脱氢、硫解","脱氢、脱水、再脱氢、硫解","加水、脱氢、硫解、再脱氢"],a:1,e:"【湖南大学 2005 年真题】β 氧化四步为：脂酰 CoA 脱氢（FAD）→加水→β-羟脂酰 CoA 脱氢（NAD+）→硫解，每轮缩短两个碳。"},
+  {ch:29,sch:"湖南大学",src:"2005",q:"胞浆中合成脂肪酸的限速酶是",o:["β-酮脂酰 CoA 合成酶","水化酶","脂酰转移酶","乙酰 CoA 羧化酶"],a:3,e:"【湖南大学 2005 年真题】乙酰 CoA 羧化酶催化乙酰 CoA 羧化为丙二酰 CoA，是脂肪酸合成的限速步骤，受柠檬酸激活、软脂酰 CoA 抑制。"},
+  {ch:29,sch:"湖南大学",src:"2005",q:"脂肪酸合成需要的 NADPH 主要来自",o:["TCA 循环","糖酵解（EMP）","磷酸戊糖途径","以上都不是"],a:2,e:"【湖南大学 2005 年真题】磷酸戊糖途径的氧化相是胞质 NADPH 的主要来源；胞质苹果酸酶也可补充少量 NADPH。"},
+  {ch:28,sch:"湖南大学",src:"2005",q:"甘油合成的前体是",o:["丙酮酸","乙醛","磷酸二羟丙酮","乙酰 CoA"],a:2,e:"【湖南大学 2005 年真题】糖酵解中间物磷酸二羟丙酮经 3-磷酸甘油脱氢酶还原生成 3-磷酸甘油，再与两分子脂酰 CoA 缩合成磷脂酸，进而生成甘油三酯。"},
+  {ch:31,sch:"湖南大学",src:"2005",q:"生物体内大多数氨基酸脱去氨基生成酮酸是通过下面哪种作用完成的",o:["氧化脱氨基","还原脱氨基","联合脱氨基","转氨基"],a:2,e:"【湖南大学 2005 年真题】转氨基作用本身不释放游离氨，只有转氨基与谷氨酸氧化脱氨基（或与嘌呤核苷酸循环）偶联的联合脱氨基作用才能净脱氨。"},
+  {ch:31,sch:"湖南大学",src:"2005",q:"下列氨基酸中哪一种可以通过转氨基作用生成 α-酮戊二酸",o:["Glu","Ala","Asp","Ser"],a:0,e:"【湖南大学 2005 年真题】谷氨酸经转氨酶（或谷氨酸脱氢酶）脱去氨基即生成 α-酮戊二酸；丙氨酸转氨生成丙酮酸，天冬氨酸转氨生成草酰乙酸。"},
+  {ch:32,sch:"湖南大学",src:"2005",q:"嘌呤环中第 4 位和第 5 位碳原子来自下列哪种化合物",o:["甘氨酸","天冬氨酸","丙氨酸","谷氨酸"],a:0,e:"【湖南大学 2005 年真题】嘌呤环 C4、C5 及 N7 来自甘氨酸；N1 来自天冬氨酸，C2、C8 来自甲酸盐，N3、N9 来自谷氨酰胺的酰胺氮，C6 来自 CO2。"},
+  {ch:4,sch:"湖南大学",src:"2007",q:"利用流动相中的离子能与固定相进行可逆交换的性质来分离大分子化合物的方法是",o:["凝胶层析法","吸附层析法","亲和层析法","离子交换层析法"],a:3,e:"【湖南大学 2007 年真题，原题为五选一，此处删去一个干扰项精简为四选一】离子交换层析以带电荷的树脂为固定相，按蛋白质表面电荷差异结合与洗脱。凝胶层析按分子大小分离，亲和层析按特异亲和作用分离。"},
+  {ch:2,sch:"湖南大学",src:"2007",q:"维持蛋白质二级结构的主要化学键是",o:["疏水键","肽键","氢键","二硫键"],a:2,e:"【湖南大学 2007 年真题，原题为五选一，此处精简为四选一】α 螺旋和 β 折叠主要靠主链 C=O 与 N—H 之间形成的氢键维持；疏水键和二硫键主要稳定三级结构。"},
+  {ch:1,sch:"湖南大学",src:"2007",q:"蛋白质分子组成中不含有下列哪种氨基酸",o:["半胱氨酸","蛋氨酸","胱氨酸","瓜氨酸"],a:3,e:"【湖南大学 2007 年真题，原题为五选一，此处精简为四选一】瓜氨酸是尿素循环的中间产物，不存在于蛋白质中；胱氨酸由两个半胱氨酸经二硫键相连，是蛋白质的组成成分。"},
+  {ch:1,sch:"湖南大学",src:"2007",q:"组成蛋白质的含巯基氨基酸是",o:["酪氨酸","缬氨酸","谷氨酸","半胱氨酸"],a:3,e:"【湖南大学 2007 年真题，原题为五选一，此处精简为四选一】半胱氨酸侧链含巯基（—SH），是蛋白质中唯一含游离巯基的氨基酸，可形成二硫键，也常参与酶的催化中心。"},
+  /* ================= 中山大学 2019 年 922 生物化学(A) ================= */
+  {ch:14,sch:"中山大学",src:"2019",q:"人体长期缺铁，最可能直接引起",o:["缺铁性贫血","夜盲症","坏血病","佝偻病"],a:0,e:"【中山大学 2019 年真题】铁是血红蛋白、肌红蛋白及细胞色素等血红素蛋白的必需组分，也是铁硫蛋白的组成成分。铁摄入或吸收长期不足使血红素合成受阻，表现为小细胞低色素性贫血。夜盲症与维生素 A 有关，坏血病由维生素 C 缺乏引起，佝偻病与维生素 D、钙磷代谢有关。"},
+  {ch:3,sch:"中山大学",src:"2019",q:"胰岛素分子中连接 A 链与 B 链的化学键是",o:["肽键","氢键","二硫键","疏水作用"],a:2,e:"【中山大学 2019 年真题】胰岛素由 A 链（21 个残基）和 B 链（30 个残基）组成，两条链之间由两对链间二硫键（A7—B7、A20—B19）连接，A 链内部还有一对链内二硫键（A6—A11）。二硫键是共价键，在变性条件下不被破坏，故胰岛素可用巯基乙醇还原后分开两条链。"},
+  {ch:23,sch:"中山大学",src:"2019",q:"关于三羧酸循环的叙述，错误的是",o:["循环反应在线粒体基质中进行","乙酰 CoA 进入循环后只能被彻底氧化","循环中有四次脱氢反应","草酰乙酸在循环中可反复再生"],a:1,e:"【中山大学 2019 年真题】乙酰 CoA 的去路不止彻底氧化：它还可作为脂肪酸、胆固醇、酮体等合成的原料，也可进入乙醛酸循环。循环中四次脱氢（3 次由 NAD⁺ 接受、1 次由 FAD 接受），草酰乙酸作为催化性载体在循环末再生。"},
+  {ch:7,sch:"中山大学",src:"2019",q:"下列处理最容易破坏 DNA 双螺旋结构的是",o:["加热至 90 ℃ 以上","加入 EDTA","加入少量 NaCl","4 ℃ 低温保存"],a:0,e:"【中山大学 2019 年真题】高温使碱基对之间的氢键和碱基堆积力被破坏，双链解开为单链，即热变性，表现为 A260 升高（增色效应）。EDTA 螯合 Mg²⁺ 抑制核酸酶、NaCl 提高离子强度稳定双链、低温保存均有利于维持双螺旋。"},
+  {ch:1,sch:"中山大学",src:"2019",q:"下列氨基酸中侧链含巯基、可用硝普盐（亚硝基铁氰化钠）反应检出的是",o:["丝氨酸","半胱氨酸","赖氨酸","谷氨酸"],a:1,e:"【中山大学 2019 年真题】半胱氨酸侧链含游离巯基（—SH），在碱性条件下与亚硝基铁氰化钠生成红色产物，是巯基的特异性显色反应。丝氨酸含羟基、赖氨酸含氨基、谷氨酸含羧基，均不与硝普盐显色。"},
+
+  /* ================= 厦门大学 2019 年 生物化学 ================= */
+  {ch:15,sch:"厦门大学",src:"2019",q:"纤维素的组成单糖和糖苷键连接方式分别是",o:["葡萄糖，α-1,4 糖苷键","葡萄糖，β-1,4 糖苷键","果糖，β-1,4 糖苷键","半乳糖，α-1,6 糖苷键"],a:1,e:"【厦门大学 2019 年真题】纤维素由 β-D-葡萄糖以 β-1,4 糖苷键连接成不分支的长链，链间通过大量氢键形成微纤丝。β 构型使相邻葡萄糖残基交替翻转 180°，链呈伸展带状，因此结构刚硬、不溶于水，人体缺乏 β-1,4-葡萄糖苷酶不能消化。"},
+  {ch:10,sch:"厦门大学",src:"2019",q:"下列因素中与溶菌酶高效催化作用无关的是",o:["底物形变（张力）使糖苷键易断裂","Glu35 与 Asp52 参与的广义酸碱催化","活性中心与底物的邻近和定向效应","酶与底物形成稳定的共价中间物"],a:3,e:"【厦门大学 2019 年真题】溶菌酶催化肽聚糖中 NAM 与 NAG 之间的 β-1,4 糖苷键水解，主要依靠：结合底物使其 D 环发生形变产生张力、Glu35 提供质子（广义酸）与 Asp52 稳定碳正离子过渡态、以及邻近定向效应。该酶不形成共价酶-底物中间物，属非共价催化。"},
+  {ch:6,sch:"厦门大学",src:"2019",q:"按 Watson-Crick 模型，每微米长的 DNA 双螺旋平均含有的核苷酸对约为",o:["10 对","1471 对","2941 对","3400 对"],a:2,e:"【厦门大学 2019 年真题】B 型 DNA 相邻碱基对间距 0.34 nm，每圈 3.4 nm 含约 10.5 对。1 μm＝1000 nm，故核苷酸对数约为 1000 ÷ 0.34 ≈ 2941 对。"},
+  {ch:14,sch:"厦门大学",src:"2019",q:"下列维生素与其功能（或辅酶形式）的搭配，错误的是",o:["维生素 B₁——硫胺素焦磷酸，参与 α-酮酸氧化脱羧","维生素 B₂——FMN 与 FAD，参与氧化还原反应","叶酸——参与氧化还原反应中的氢转移","维生素 B₁₂——参与甲基转移反应"],a:2,e:"【厦门大学 2019 年真题】叶酸的活性形式四氢叶酸（THF）是一碳单位的载体，参与甲基、甲酰基、亚甲基等一碳单位的转移，用于核苷酸合成和甲基化，而不是传递氢。氢转移由烟酸（NAD⁺/NADP⁺）和核黄素（FMN/FAD）承担。"},
+  {ch:20,sch:"厦门大学",src:"2019",q:"下列氧化还原电子对中，标准氧化还原电势最高的是",o:["NAD⁺/NADH","FAD/FADH₂","细胞色素 b（Fe³⁺/Fe²⁺）","细胞色素 a（Fe³⁺/Fe²⁺）"],a:3,e:"【厦门大学 2019 年真题】呼吸链各组分的标准氧化还原电势沿电子传递方向依次升高：NAD⁺/NADH 约 −0.32 V，FAD/FADH₂ 约 0.00 V，细胞色素 b 约 +0.077 V，细胞色素 a 约 +0.29 V，O₂/H₂O 约 +0.816 V。氧化还原电势越高，越易获得电子，故细胞色素 a 最强。"},
+
+  /* ================= 华中农业大学 2023 年 802 生物化学（回忆版） ================= */
+  {ch:15,sch:"华中农业大学",src:"2023",q:"下列糖类物质中没有还原性的是",o:["蔗糖","麦芽糖","乳糖","纤维二糖"],a:0,e:"【华中农业大学 2023 年真题】还原性取决于是否保留游离的半缩醛（酮）羟基。蔗糖由葡萄糖 C1 与果糖 C2 两个异头碳相互缩合，两端还原基均被占用，故为非还原糖；麦芽糖、乳糖、纤维二糖都保留一个游离异头碳，属还原糖。"},
+  {ch:16,sch:"华中农业大学",src:"2023",q:"下列属于鞘糖脂的是",o:["硫苷脂","磷脂酰肌醇","磷脂酰丝氨酸","磷脂酰乙醇胺"],a:0,e:"【华中农业大学 2023 年真题】鞘糖脂以神经酰胺（鞘氨醇＋脂肪酸）为骨架并连接糖基，硫苷脂是含硫酸化半乳糖的鞘糖脂，在脑中含量丰富。磷脂酰肌醇、磷脂酰丝氨酸、磷脂酰乙醇胺均以甘油为骨架，属甘油磷脂。"},
+  {ch:4,sch:"华中农业大学",src:"2023",q:"下列氨基酸中，在 280 nm 处紫外吸收能力最强的是",o:["苯丙氨酸","色氨酸","酪氨酸","组氨酸"],a:1,e:"【华中农业大学 2023 年真题】色氨酸吲哚环的摩尔吸光系数最大（约 5500 M⁻¹cm⁻¹），酪氨酸约 1490，苯丙氨酸约 200，组氨酸吸收很弱。故蛋白质 A280 主要来自色氨酸与酪氨酸，其中色氨酸贡献最大。"},
+  {ch:2,sch:"华中农业大学",src:"2023",q:"下列氨基酸中最倾向于出现在球状蛋白质分子内部的是",o:["天冬氨酸","赖氨酸","亮氨酸","谷氨酸"],a:2,e:"【华中农业大学 2023 年真题】球状蛋白的疏水残基（Leu、Ile、Val、Phe、Met 等）埋藏在分子内部形成疏水核心，亲水及带电残基（Asp、Lys、Glu、Arg 等）分布于表面与水接触，这是疏水作用驱动折叠的结果。"},
+  {ch:2,sch:"华中农业大学",src:"2023",q:"一段由 108 个氨基酸残基组成的肽链，若全部形成完整的 α 螺旋，其长度约为",o:["5.4 nm","10.8 nm","32.4 nm","16.2 nm"],a:3,e:"【华中农业大学 2023 年真题】α 螺旋每圈含 3.6 个残基、沿轴上升 0.54 nm，故每残基轴向升高 0.15 nm。108 ÷ 3.6＝30 圈，30 × 0.54 nm＝16.2 nm（也可用 108 × 0.15 nm＝16.2 nm）。"},
+  {ch:3,sch:"华中农业大学",src:"2023",q:"下列哪种情况会使血红蛋白的氧解离曲线左移",o:["氧分压升高","CO₂ 分压降低","pH 降低","2,3-BPG 浓度升高"],a:1,e:"【华中农业大学 2023 年真题】曲线左移意味着氧亲和力升高、P50 降低。使曲线左移的因素有：CO₂ 分压降低、pH 升高（波尔效应）、温度降低、2,3-BPG 浓度降低、CO 或 HbF 存在。注意氧分压升高只是沿曲线向右上移动、提高饱和度，并不改变曲线位置。"},
+  {ch:6,sch:"华中农业大学",src:"2023",q:"在核酸分子中，核苷酸之间通过什么化学键连接",o:["2′,5′-磷酸二酯键","3′,5′-磷酸二酯键","糖苷键","氢键"],a:1,e:"【华中农业大学 2023 年真题】核苷酸的 3′-羟基与下一个核苷酸的 5′-磷酸形成 3′,5′-磷酸二酯键，构成核酸的共价骨架，决定了一级结构的方向性（5′→3′）。糖苷键连接碱基与戊糖，氢键只维持双螺旋等空间结构。"},
+  {ch:9,sch:"华中农业大学",src:"2023",q:"酶促反应的 Km 值不受下列哪种因素的影响",o:["酶的浓度","底物的种类","反应温度","缓冲液的 pH"],a:0,e:"【华中农业大学 2023 年真题】Km 是酶与底物结合亲和力的表征，由酶和底物的种类决定，并随温度、pH、离子强度等环境条件改变。酶的浓度只影响 Vmax（Vmax＝kcat[E]t），不改变 Km，这正是用 Km 判断酶种类、用 Vmax 判断酶量的依据。"},
+  {ch:9,sch:"华中农业大学",src:"2023",q:"在双倒数（Lineweaver-Burk）作图中，只改变斜率而不改变横轴截距的抑制剂是",o:["竞争性抑制剂","非竞争性抑制剂","反竞争性抑制剂","不可逆抑制剂"],a:1,e:"【华中农业大学 2023 年真题】非竞争性抑制剂使 Vmax 降低而 Km 不变，双倒数图斜率增大、纵轴截距增大，横轴截距（−1/Km）不变。竞争性抑制改变横轴截距而纵轴截距不变；反竞争性抑制斜率不变、两截距同时改变。"},
+  {ch:14,sch:"华中农业大学",src:"2023",q:"凝血酶原等凝血因子的合成依赖于",o:["维生素 K","维生素 C","维生素 B₁₂","维生素 A"],a:0,e:"【华中农业大学 2023 年真题】凝血因子Ⅱ（凝血酶原）、Ⅶ、Ⅸ、Ⅹ 的合成需要维生素 K 作为 γ-羧化酶的辅因子，使谷氨酸残基羧化为 γ-羧基谷氨酸，从而结合 Ca²⁺ 并定位于磷脂膜。缺乏维生素 K 或使用华法林（拮抗维生素 K）会导致凝血障碍。"},
+  {ch:22,sch:"华中农业大学",src:"2023",q:"在糖酵解途径中，最重要的调节酶是",o:["己糖激酶","磷酸果糖激酶-1","丙酮酸激酶","磷酸甘油酸激酶"],a:1,e:"【华中农业大学 2023 年真题】磷酸果糖激酶-1（PFK-1）催化果糖-6-磷酸生成果糖-1,6-二磷酸，是糖酵解最关键的限速步骤。它受 ATP、柠檬酸抑制，受 AMP、ADP、果糖-2,6-二磷酸激活；己糖激酶与丙酮酸激酶也受调节，但调控强度较弱。"},
+  {ch:27,sch:"华中农业大学",src:"2023",q:"糖原磷酸化酶催化断裂的化学键是",o:["α-1,4 糖苷键","α-1,6 糖苷键","β-1,4 糖苷键","α-1,2 糖苷键"],a:0,e:"【华中农业大学 2023 年真题】糖原磷酸化酶从糖原非还原端逐个磷酸解 α-1,4 糖苷键，生成 1-磷酸葡萄糖，不消耗 ATP。分支处的 α-1,6 糖苷键由脱支酶（葡聚糖转移酶与 α-1,6-葡萄糖苷酶）处理。"},
+  {ch:28,sch:"华中农业大学",src:"2023",q:"动物体内最有效的能源储存形式是",o:["葡萄糖","糖原","甘油三酯","蛋白质"],a:2,e:"【华中农业大学 2023 年真题】甘油三酯还原程度高、单位质量产能最多（约 38 kJ/g），且疏水、不含水、储存时不增加渗透压负担，故是动物长期储能的主要形式。糖原亲水、产能约 17 kJ/g，只适合作短期快速供能的储备。"},
+  {ch:31,sch:"华中农业大学",src:"2023",q:"下列氨基酸中参与尿素循环的是",o:["谷氨酸","精氨酸","丙氨酸","天冬酰胺"],a:1,e:"【华中农业大学 2023 年真题】尿素循环的中间物包括鸟氨酸、瓜氨酸、精氨酸、精氨酸代琥珀酸，其中精氨酸是直接裂解生成尿素和鸟氨酸的成员。谷氨酸主要参与转氨与联合脱氨，丙氨酸是葡萄糖-丙氨酸循环的运氨形式。"},
+  {ch:6,sch:"华中农业大学",src:"2023",q:"胸腺嘧啶除了存在于 DNA 中，还出现在",o:["rRNA","tRNA","mRNA","hnRNA"],a:1,e:"【华中农业大学 2023 年真题】tRNA 含大量修饰碱基，其中 TψC 环含有胸腺嘧啶核糖核苷（核糖胸苷，rT），参与维持 tRNA 三级结构并与核糖体结合。rRNA、mRNA、hnRNA 中一般不含胸腺嘧啶。"},
+  {ch:38,sch:"华中农业大学",src:"2023",q:"新型冠状病毒（SARS-CoV-2）的基因组类型属于",o:["正链单链 RNA 病毒","负链单链 RNA 病毒","双链 RNA 病毒","双链 DNA 病毒"],a:0,e:"【华中农业大学 2023 年真题】SARS-CoV-2 属冠状病毒科，基因组为约 30 kb 的单股正链 RNA，5′ 端有帽子、3′ 端有 poly(A)，本身即可作为 mRNA 翻译出复制酶多聚蛋白，故其基因组具有感染性。"},
+  {ch:42,sch:"华中农业大学",src:"2023",q:"在乳糖操纵子中，与操纵基因（lacO）特异结合的物质是",o:["RNA 聚合酶","cAMP-CAP 复合物","阻遏蛋白","β-半乳糖苷酶"],a:2,e:"【华中农业大学 2023 年真题】lac 操纵子的调控区包括启动子与操纵基因。无乳糖时，阻遏蛋白（LacI 产物）四聚体结合操纵基因，阻碍 RNA 聚合酶前移而关闭转录；有乳糖时，异乳糖作为诱导物结合阻遏蛋白使其构象改变、脱离 DNA，转录开启。cAMP-CAP 结合于启动子上游的 CAP 位点起正调控作用。"},
+  {ch:31,sch:"华中农业大学",src:"2023",q:"谷丙转氨酶（GPT/ALT）催化丙酮酸与谷氨酸反应，生成的产物是",o:["丙氨酸和 α-酮戊二酸","天冬氨酸和 α-酮戊二酸","丙氨酸和草酰乙酸","丝氨酸和 α-酮戊二酸"],a:0,e:"【华中农业大学 2023 年真题】GPT 把谷氨酸的氨基转移给丙酮酸，生成丙氨酸和 α-酮戊二酸；谷草转氨酶（GOT/AST）则催化谷氨酸与草酰乙酸生成天冬氨酸和 α-酮戊二酸。二者都以磷酸吡哆醛为辅酶。"},
+
+  /* ================= 厦门大学 2003 年 生物化学 ================= */
+  {ch:15,sch:"厦门大学",src:"2003",q:"下列哪种糖无还原性",o:["麦芽糖","蔗糖","果糖","阿拉伯糖"],a:1,e:"【厦门大学 2003 年真题】蔗糖分子中葡萄糖的 C1 与果糖的 C2 通过 α-1,2 糖苷键相连，两个异头碳都参与成键，无游离半缩醛（酮）羟基，不能开环暴露醛基，故无还原性，也不发生变旋现象。"},
+  {ch:4,sch:"厦门大学",src:"2003",q:"某三肽与胰蛋白酶作用后产生游离的甘氨酸和一种二肽，该三肽是",o:["Ala-Lys-Gly","Lys-Ala-Gly","Gly-Lys-Ala","Ala-Gly-Lys"],a:0,e:"【厦门大学 2003 年真题】胰蛋白酶专一水解碱性氨基酸（Lys、Arg）的羧基侧肽键。Ala-Lys-Gly 在 Lys 之后被切断，得到二肽 Ala-Lys 与游离 Gly；Lys-Ala-Gly 与 Ala-Gly-Lys 无 Lys 羧基侧位点不被切；Gly-Lys-Ala 切断后游离的是 Ala 而非 Gly。"},
+  {ch:32,sch:"厦门大学",src:"2003",q:"人体内嘌呤分解代谢的最终产物是",o:["肌酐","尿素","肌酸","尿酸"],a:3,e:"【厦门大学 2003 年真题】人体嘌呤分解经腺嘌呤、鸟嘌呤→次黄嘌呤→黄嘌呤，最终由黄嘌呤氧化酶氧化为尿酸。人类缺乏尿酸酶，不能把尿酸进一步分解为尿囊素，故尿酸是终产物，血尿酸过高可致痛风。尿素是氨基酸脱氨后氨的最终去路。"},
+  {ch:4,sch:"厦门大学",src:"2003",q:"SDS 聚丙烯酰胺凝胶电泳把混合的蛋白质分开，是根据各种蛋白质的什么性质",o:["分子所带电荷","分子大小","等电点","溶解度"],a:1,e:"【厦门大学 2003 年真题】SDS 使蛋白质变性并大量结合带负电的硫酸基，掩盖蛋白质原有的电荷差异，使荷质比趋于一致，因此迁移率只取决于分子大小，可用于测定分子量。等电聚焦按等电点分离，盐析按溶解度分离。"},
+  {ch:31,sch:"厦门大学",src:"2003",q:"在氨基酸代谢中，作为氨基传递中心、转氨反应最为活跃的是",o:["丙氨酸","天冬氨酸","谷氨酰胺","谷氨酸"],a:3,e:"【厦门大学 2003 年真题】谷氨酸是绝大多数转氨反应的氨基受体与供体：各种氨基酸先经转氨酶把氨基交给 α-酮戊二酸生成谷氨酸，谷氨酸再由谷氨酸脱氢酶氧化脱氨释放 NH₃，即联合脱氨基作用。谷氨酸因此被称为氨基酸代谢的“枢纽”。"},
+  {ch:34,sch:"厦门大学",src:"2003",q:"吖啶类染料可以引起下列哪种突变",o:["同义突变","错义突变","移码突变","无义突变"],a:2,e:"【厦门大学 2003 年真题】吖啶橙等平面芳香分子可插入到 DNA 相邻碱基对之间，使双螺旋局部解旋、两条链错位，复制时导致一个或几个碱基的插入或缺失，从而改变阅读框，即移码突变。碱基类似物（如 5-溴尿嘧啶）主要引起碱基置换。"},
+  {ch:7,sch:"厦门大学",src:"2003",q:"RNA 经 NaOH 水解，其产物是",o:["2′-核苷酸和 3′-核苷酸的混合物","2′-脱氧核苷酸","核苷和磷酸","碱基和核糖"],a:0,e:"【厦门大学 2003 年真题】RNA 的核糖在 2′ 位有游离羟基，碱作用下 2′-OH 进攻磷酸基形成 2′,3′-环状核苷酸中间物，再水解开环，得到 2′-核苷酸与 3′-核苷酸的混合物。DNA 无 2′-OH，不能被碱水解，这一差异常用于区分 RNA 与 DNA。"},
+  {ch:39,sch:"厦门大学",src:"2003",q:"嘌呤霉素抑制蛋白质生物合成，是因为它是",o:["氨酰-tRNA 的类似物","肽酰转移酶的抑制剂","起始因子的抑制剂","mRNA 的类似物"],a:0,e:"【厦门大学 2003 年真题】嘌呤霉素的结构与氨酰-tRNA 3′ 端的腺苷-氨基酸部分相似，能进入核糖体 A 位接受肽链形成肽酰-嘌呤霉素，从而提前释放肽链、终止翻译。它对原核与真核核糖体均有作用。"},
+  {ch:31,sch:"厦门大学",src:"2003",q:"哺乳动物在正常生理条件下，氨基酸脱氨基的主要方式是",o:["氧化脱氨基","转氨基与谷氨酸脱氢酶的联合作用","非氧化脱氨基","直接水解脱氨基"],a:1,e:"【厦门大学 2003 年真题】单独靠 L-谷氨酸脱氢酶氧化脱氨只能处理谷氨酸，单独转氨又不释放氨。实际途径是联合脱氨基：各种氨基酸经转氨酶把氨基转给 α-酮戊二酸生成谷氨酸，谷氨酸再由谷氨酸脱氢酶氧化脱氨，释放游离氨并再生 α-酮戊二酸。"},
+  {ch:44,sch:"厦门大学",src:"2003",q:"进行 DNA 片段的物理图谱分析，需要的主要工具酶是",o:["DNA 聚合酶","RNA 聚合酶","DNA 连接酶","限制性核酸内切酶"],a:3,e:"【厦门大学 2003 年真题】限制性核酸内切酶在特定序列处切割 DNA，产生确定长度的片段；通过单酶切、双酶切及部分酶解，结合电泳片段的数目与大小，可确定各酶切位点的相对位置，构建限制性酶切图谱（物理图谱）。"},
+  {ch:8,sch:"厦门大学",src:"2003",q:"巯基酶能被下列哪种试剂抑制",o:["对-氯汞苯甲酸","二异丙基氟磷酸（DFP）","EDTA","氰化物"],a:0,e:"【厦门大学 2003 年真题】对-氯汞苯甲酸与酶活性中心的巯基共价结合，生成硫汞化合物，使以 Cys 为催化基团的酶失活，属不可逆抑制，加过量巯基乙醇或半胱氨酸可解除。DFP 抑制丝氨酸蛋白酶（有机磷毒理），EDTA 螯合金属离子，氰化物抑制细胞色素 c 氧化酶。"},
+  {ch:16,sch:"厦门大学",src:"2003",q:"下列属于饱和脂肪酸的是",o:["油酸","亚油酸","亚麻酸","棕榈酸"],a:3,e:"【厦门大学 2003 年真题】棕榈酸（16:0）与硬脂酸（18:0）为饱和脂肪酸，碳链无双键。油酸（18:1Δ⁹）、亚油酸（18:2Δ⁹,¹²）、亚麻酸（18:3Δ⁹,¹²,¹⁵）均含双键，属不饱和脂肪酸，其中亚油酸和 α-亚麻酸是人体必需脂肪酸。"},
+  {ch:20,sch:"厦门大学",src:"2003",q:"线粒体外的 NADH 经苹果酸穿梭进入线粒体后氧化磷酸化，能得到最大 P/O 比值是",o:["1","1.5","2","3"],a:3,e:"【厦门大学 2003 年真题】胞质 NADH 不能直接穿过线粒体内膜，经苹果酸-天冬氨酸穿梭把还原当量以苹果酸形式带入基质，再以 NADH 形式交给复合体Ⅰ，故与基质内 NADH 等效。按经典教材 P/O 计为 3（甘油磷酸穿梭进入复合体Ⅱ，计为 2）；现代测定值相应为 2.5 与 1.5。"},
+  {ch:17,sch:"厦门大学",src:"2003",q:"在细胞信号传导中起重要作用的金属离子是",o:["Fe²⁺","Cu²⁺","Ca²⁺","Zn²⁺"],a:2,e:"【厦门大学 2003 年真题】胞质 Ca²⁺ 浓度（约 10⁻⁷ M）远低于胞外，IP₃ 促使内质网释放 Ca²⁺ 后，Ca²⁺ 作为第二信使与钙调蛋白结合并激活钙调蛋白依赖性蛋白激酶，广泛参与肌肉收缩、分泌、代谢调节等过程。"},
+  {ch:22,sch:"厦门大学",src:"2003",q:"糖氧化分解、糖异生和糖原合成三条途径的交叉点是",o:["1-磷酸葡萄糖","6-磷酸葡萄糖","6-磷酸果糖","3-磷酸甘油醛"],a:1,e:"【厦门大学 2003 年真题】6-磷酸葡萄糖是糖酵解、磷酸戊糖途径、糖原合成（经 1-磷酸葡萄糖）和糖异生（经葡萄糖-6-磷酸酶释放葡萄糖）的共同中间物。它不能自由通过细胞膜，必须在细胞内先磷酸化葡萄糖，这也是糖不能自由进出细胞的原因。"},
+  {ch:32,sch:"厦门大学",src:"2003",q:"核苷酸从头合成中，嘧啶环的 1 位氮原子来自",o:["天冬氨酸","氨甲酰磷酸","谷氨酰胺","甘氨酸"],a:1,e:"【厦门大学 2003 年真题】嘧啶环由氨甲酰磷酸与天冬氨酸缩合而成：N1 来自氨甲酰磷酸的氨基（其氮又来自谷氨酰胺或 NH₃），N3 来自天冬氨酸的 α-氨基，C2 来自氨甲酰磷酸的羰基，其余碳原子来自天冬氨酸。"},
+  {ch:1,sch:"厦门大学",src:"2003",q:"下列氨基酸中能用米伦（Millon）反应检出的是",o:["苯丙氨酸","酪氨酸","色氨酸","组氨酸"],a:1,e:"【厦门大学 2003 年真题】米伦试剂是硝酸汞的硝酸溶液，与酚羟基反应生成红色沉淀，因此含酚羟基的酪氨酸呈阳性。苯丙氨酸、色氨酸虽为芳香族氨基酸但无酚羟基，组氨酸含咪唑基，均不呈此反应。"},
+  {ch:1,sch:"厦门大学",src:"2003",q:"含有两个不对称碳原子的氨基酸是",o:["丝氨酸","丙氨酸","苏氨酸","缬氨酸"],a:2,e:"【厦门大学 2003 年真题】苏氨酸的 α-碳与 β-碳均为不对称碳原子，故有 4 种立体异构体，蛋白质中只存在 L-苏氨酸（2S,3R）。异亮氨酸同样含两个手性中心；丝氨酸、丙氨酸、缬氨酸只有 α-碳一个手性中心。"},
+  {ch:2,sch:"厦门大学",src:"2003",q:"某蛋白质分子量为 70000，由两条相同的 α 螺旋肽链组成，该分子的长度约为",o:["35 nm","45 nm","70 nm","90 nm"],a:1,e:"【厦门大学 2003 年真题】氨基酸平均分子量按 110 计，总残基数约 70000 ÷ 110 ≈ 636，每条链约 318 个残基。α 螺旋每残基轴向升高 0.15 nm，318 × 0.15 ≈ 47.7 nm，最接近 45 nm。"},
+  {ch:20,sch:"厦门大学",src:"2003",q:"在呼吸链中，唯一可溶于线粒体膜间隙、可在复合体Ⅲ与复合体Ⅳ之间移动传递电子的成分是",o:["辅酶 Q","黄素蛋白","细胞色素 c₁","细胞色素 c"],a:3,e:"【厦门大学 2003 年真题】细胞色素 c 是水溶性小分子蛋白，松散结合于线粒体内膜外侧（膜间隙侧），在复合体Ⅲ与复合体Ⅳ之间传递电子；辅酶 Q 是脂溶性小分子，在膜内沿脂双层扩散，于复合体Ⅰ/Ⅱ与Ⅲ之间传递电子；细胞色素 c₁ 是复合体Ⅲ的固有亚基。"},
+
+  /* ================= 厦门大学 2025 年 生物化学（回忆版） ================= */
+  {ch:39,sch:"厦门大学",src:"2025",q:"蛋白质生物合成过程中最重要的供能物质是",o:["ATP","GTP","UTP","CTP"],a:1,e:"【厦门大学 2025 年真题（回忆版）】翻译过程主要消耗 GTP：氨酰-tRNA 合成酶活化氨基酸消耗 ATP，而起始因子、延伸因子（EF-Tu、EF-G）和终止释放因子催化的各步均水解 GTP 供能。ATP 主要用于氨基酸活化。"},
+  {ch:31,sch:"厦门大学",src:"2025",q:"下列氨基酸经转氨基作用后可生成草酰乙酸的是",o:["丙氨酸","天冬氨酸","谷氨酸","亮氨酸"],a:1,e:"【厦门大学 2025 年真题（回忆版）】天冬氨酸经谷草转氨酶（GOT）把氨基转给 α-酮戊二酸，生成草酰乙酸和谷氨酸；反向反应则把草酰乙酸转为天冬氨酸。丙氨酸转氨生成丙酮酸，谷氨酸脱氨生成 α-酮戊二酸。"},
+  {ch:22,sch:"厦门大学",src:"2025",q:"糖酵解途径中能直接生成高能化合物的酶是",o:["烯醇化酶","己糖激酶","醛缩酶","磷酸甘油酸变位酶"],a:0,e:"【厦门大学 2025 年真题（回忆版）】烯醇化酶催化 2-磷酸甘油酸脱水生成磷酸烯醇式丙酮酸（PEP），PEP 的磷酸基转移势能极高（ΔG°′≈−61.9 kJ/mol），是糖酵解中底物水平磷酸化生成 ATP 的能量来源。己糖激酶、醛缩酶、变位酶催化的反应不产生高能磷酸化合物。"},
+  {ch:14,sch:"厦门大学",src:"2025",q:"关于谷胱甘肽的叙述，不正确的是",o:["由谷氨酸、半胱氨酸和甘氨酸组成","是细胞内重要的抗氧化剂","其巯基可被氧化形成二硫键","主要功能是维持蛋白质二硫键的稳定"],a:3,e:"【厦门大学 2025 年真题（回忆版）】谷胱甘肽（GSH）的活性基团是半胱氨酸的巯基，它作为还原剂清除过氧化物，使蛋白质的巯基保持还原状态、防止其被氧化成二硫键；GSSG/GSH 比值是细胞氧化还原状态的重要指标。故“维持蛋白质二硫键的稳定”与事实相反。"},
+  {ch:6,sch:"厦门大学",src:"2025",q:"某 DNA 片段一条链的碱基顺序为 5′pTpApGpA3′，其互补链的碱基顺序是",o:["5′pTpCpTpA3′","5′pTpApGpA3′","5′pApTpCpT3′","5′pGpTpApT3′"],a:0,e:"【厦门大学 2025 年真题（回忆版）】互补链需反向平行配对：原链 5′-TAGA-3′，按 A-T、G-C 配对并反转方向，得 3′-ATCT-5′，写成 5′→3′ 即 5′-TCTA-3′，对应 5′pTpCpTpA3′。"},
+  {ch:20,sch:"厦门大学",src:"2025",q:"下列物质中属于常见解偶联剂的是",o:["2,4-二硝基苯酚","氰化钾","寡霉素","鱼藤酮"],a:0,e:"【厦门大学 2025 年真题（回忆版）】2,4-二硝基苯酚是脂溶性质子载体，能把泵出的质子带回基质，消除跨膜质子梯度，使电子传递照常进行而 ATP 不能合成，能量以热散失。氰化钾抑制复合体Ⅳ，鱼藤酮抑制复合体Ⅰ，寡霉素抑制 ATP 合酶，三者都不是解偶联剂。"},
+  {ch:20,sch:"厦门大学",src:"2025",q:"关于电子传递链的叙述，正确的是",o:["氧化磷酸化不依赖电子传递","电子从 NADH 经一系列载体最终传给氧，同时建立跨膜质子梯度","电子传递过程的 ΔG 为正值","NADH 的电子可直接传给氧生成水"],a:1,e:"【厦门大学 2025 年真题（回忆版）】电子沿呼吸链由低氧化还原电势组分逐级传向高电势组分，最终交给 O₂ 生成水，过程中释放的自由能（ΔG＜0）用于把质子泵出内膜，形成电化学梯度驱动 ATP 合成，故氧化磷酸化依赖于电子传递。电子必须经一系列载体传递，不能直接交给氧。"},
+  {ch:36,sch:"厦门大学",src:"2025",q:"关于原核生物 RNA 合成的叙述，错误的是",o:["RNA 聚合酶全酶由核心酶和 σ 因子组成","σ 因子识别启动子并起始转录","RNA 合成的精确起始需要 ρ 因子参与","转录终止可依赖 ρ 因子，也可不依赖 ρ 因子"],a:2,e:"【厦门大学 2025 年真题（回忆版）】大肠杆菌 RNA 聚合酶核心酶为 α₂ββ′ω，结合 σ 因子成全酶后识别 −35 与 −10 区并起始转录；σ 因子在起始后脱落。ρ 因子是依赖 ATP 的解旋酶，参与转录终止而非起始。"},
+  {ch:3,sch:"厦门大学",src:"2025",q:"血红蛋白四条多肽链之间的连接主要依靠",o:["肽键","二硫键","非共价键","磷酸二酯键"],a:2,e:"【厦门大学 2025 年真题（回忆版）】血红蛋白由两条 α 链和两条 β 链组成，亚基之间通过疏水作用、氢键、离子键等非共价作用形成四聚体，这些作用在氧合/脱氧时发生断裂与重组，正是协同效应与波尔效应的结构基础。亚基之间没有二硫键。"},
+  {ch:6,sch:"厦门大学",src:"2025",q:"按 Watson-Crick 双螺旋模型，下列表述正确的是",o:["两条链走向相反，一条为 5′→3′，另一条为 3′→5′","两条链走向相同，均为 5′→3′","碱基位于螺旋外侧，磷酸戊糖位于内侧","每圈螺旋含 12 个碱基对"],a:0,e:"【厦门大学 2025 年真题（回忆版）】DNA 双螺旋的两条链反向平行；磷酸与脱氧核糖构成亲水骨架位于外侧，碱基位于内侧并通过氢键配对；B 型 DNA 每圈约 10.5 个碱基对。"},
+  {ch:32,sch:"厦门大学",src:"2025",q:"嘌呤环中 C4 和 C5 两个碳原子来自",o:["甘氨酸","天冬氨酸","谷氨酰胺","CO₂"],a:0,e:"【厦门大学 2025 年真题（回忆版）】嘌呤环各原子来源：N1 来自天冬氨酸，C2 与 C8 来自甲酸盐（一碳单位），N3 与 N9 来自谷氨酰胺的酰胺氮，C4、C5 与 N7 来自甘氨酸，C6 来自 CO₂。"},
+  {ch:37,sch:"厦门大学",src:"2025",q:"外显子是指",o:["真核断裂基因中编码基因终产物的 DNA 片段","基因中不被转录的 DNA 片段","转录后被剪接切除的 RNA 片段","启动子与增强子序列"],a:0,e:"【厦门大学 2025 年真题（回忆版）】真核断裂基因由外显子与内含子交替组成，外显子是保留在成熟 mRNA 中、编码蛋白质的序列；内含子在转录后由剪接体切除。注意外显子也可以只含 UTR 而不编码氨基酸。"},
+  {ch:39,sch:"厦门大学",src:"2025",q:"蛋白质合成时的起始密码子是",o:["UAA","UAG","AUG","UGA"],a:2,e:"【厦门大学 2025 年真题（回忆版）】AUG 是起始密码子，编码甲硫氨酸（原核为甲酰甲硫氨酸）；UAA、UAG、UGA 为终止密码子，不编码氨基酸。少数原核基因以 GUG、UUG 起始，但 AUG 是最主要、最高效的起始信号。"},
+  {ch:31,sch:"厦门大学",src:"2025",q:"下列氨基酸可由三羧酸循环中间产物经一步反应生成的是",o:["天冬氨酸","丙氨酸","谷氨酰胺","丝氨酸"],a:0,e:"【厦门大学 2025 年真题（回忆版）】草酰乙酸经谷草转氨酶一步转氨即生成天冬氨酸，α-酮戊二酸经转氨生成谷氨酸，二者是氨基酸与三羧酸循环之间的直接联系。丙氨酸由丙酮酸转氨生成，丝氨酸、谷氨酰胺需多步反应。"},
+  {ch:33,sch:"厦门大学",src:"2025",q:"最先用实验证实 DNA 半保留复制的科学家是",o:["Watson 和 Crick","Meselson 和 Stahl","Avery 等","Hershey 和 Chase"],a:1,e:"【厦门大学 2025 年真题（回忆版）】1958 年 Meselson 与 Stahl 用 ¹⁵N 标记大肠杆菌 DNA，结合密度梯度离心，观察到复制后 DNA 呈一条重带、一条杂合带，随后杂合带分为杂合带与轻带，符合半保留复制。Avery 证明 DNA 是遗传物质，Hershey 与 Chase 用噬菌体同位素标记进一步确认。"},
+  {ch:20,sch:"厦门大学",src:"2025",q:"下列呼吸链成分中不含铁卟啉（血红素）辅基的是",o:["细胞色素 b","细胞色素 c₁","NADH 脱氢酶","细胞色素 a"],a:2,e:"【厦门大学 2025 年真题（回忆版）】NADH 脱氢酶（复合体Ⅰ）的辅基是 FMN 与一系列铁硫中心，不含血红素；细胞色素 b、c₁、c、a、a₃ 都以血红素（铁卟啉）为辅基，靠 Fe³⁺/Fe²⁺ 互变传递电子。"},
+  {ch:39,sch:"厦门大学",src:"2025",q:"tRNA 在蛋白质生物合成中的主要作用是",o:["催化肽键的形成","运送氨基酸到核糖体并识别密码子","提供翻译所需的能量","构成核糖体的骨架"],a:1,e:"【厦门大学 2025 年真题（回忆版）】tRNA 通过 3′ 端 CCA 携带特定氨基酸，以其反密码子与 mRNA 密码子互补配对，把氨基酸按密码顺序送到核糖体。肽键形成由核糖体大亚基的肽基转移酶中心（rRNA）催化，能量由 GTP 提供。"},
+  {ch:32,sch:"厦门大学",src:"2025",q:"嘧啶环上两个氮原子的来源是",o:["天冬氨酸和谷氨酰胺","甘氨酸和天冬氨酸","谷氨酰胺和游离氨","天冬氨酸和游离氨"],a:0,e:"【厦门大学 2025 年真题（回忆版）】嘧啶环 N1 来自氨甲酰磷酸的氨基（其氮由谷氨酰胺或 NH₃ 提供），N3 来自天冬氨酸的 α-氨基。C2 来自氨甲酰磷酸的羰基，C4、C5、C6 来自天冬氨酸。"},
+  {ch:9,sch:"厦门大学",src:"2025",q:"反竞争性抑制剂存在时，酶动力学参数的变化是",o:["Km 增大，Vmax 不变","Km 不变，Vmax 降低","Km 降低，Vmax 降低","Km 降低，Vmax 升高"],a:2,e:"【厦门大学 2025 年真题（回忆版）】反竞争性抑制剂只与酶-底物复合物（ES）结合，不能与游离酶结合，使 ES 有效浓度下降，表现为表观 Km 减小、Vmax 降低；双倒数图中各直线相互平行（斜率不变）。"},
+  {ch:31,sch:"厦门大学",src:"2025",q:"丙氨酸与 α-酮戊二酸经 GPT 作用生成丙酮酸和谷氨酸后，继续产生游离氨所需的酶是",o:["谷氨酰胺合成酶","谷氨酸脱氢酶","谷氨酰胺酶","天冬氨酸转氨酶"],a:1,e:"【厦门大学 2025 年真题（回忆版）】这是联合脱氨基作用的后半段：谷氨酸由 L-谷氨酸脱氢酶（以 NAD⁺ 或 NADP⁺ 为辅酶）氧化脱氨，释放游离氨并再生 α-酮戊二酸。该酶在肝、肾中活性很高，是体内氨的主要来源。"},
+  {ch:32,sch:"厦门大学",src:"2025",q:"别嘌呤醇治疗痛风的机制是",o:["抑制黄嘌呤氧化酶，减少尿酸生成","促进尿酸经肾排泄","抑制嘌呤环的从头合成","激活嘌呤的补救合成途径"],a:0,e:"【厦门大学 2025 年真题（回忆版）】别嘌呤醇是次黄嘌呤的异构体，作为黄嘌呤氧化酶的竞争性抑制剂（自杀性底物），阻断次黄嘌呤→黄嘌呤→尿酸的反应，降低血尿酸水平。其代谢产物别黄嘌呤同样抑制该酶。"},
+  {ch:29,sch:"厦门大学",src:"2025",q:"脂肪酸 β 氧化的反应顺序是",o:["水化、脱氢、硫解、再脱氢","脱氢、硫解、水化、再脱氢","硫解、脱氢、水化、再脱氢","脱氢、加水、再脱氢、硫解"],a:3,e:"【厦门大学 2025 年真题（回忆版）】每轮 β 氧化依次为：脂酰 CoA 脱氢（FAD）生成烯脂酰 CoA、加水生成 β-羟脂酰 CoA、再脱氢（NAD⁺）生成 β-酮脂酰 CoA、硫解生成乙酰 CoA 与缩短两个碳的脂酰 CoA。"},
+  {ch:33,sch:"厦门大学",src:"2025",q:"DNA 复制时，除下列哪种酶外，其他酶都是必需的",o:["DNA 聚合酶","DNA 连接酶","RNA 指导的 DNA 聚合酶（逆转录酶）","解旋酶"],a:2,e:"【厦门大学 2025 年真题（回忆版）】逆转录酶以 RNA 为模板合成 DNA，只在逆转录病毒复制及逆转录实验中使用，不参与细胞正常的 DNA 复制。复制需要解旋酶解链、DNA 聚合酶延伸、连接酶连接冈崎片段，还需引发酶、拓扑异构酶等。"},
+  {ch:33,sch:"厦门大学",src:"2025",q:"下列过程中不需要 DNA 连接酶参与的是",o:["DNA 复制","DNA 重组","DNA 修复","DNA 甲基化修饰"],a:3,e:"【厦门大学 2025 年真题（回忆版）】DNA 连接酶催化相邻片段的 3′-OH 与 5′-磷酸形成磷酸二酯键，用于复制中连接冈崎片段、重组中连接切口、修复中封闭缺口。DNA 甲基化修饰是甲基转移酶在碱基上添加甲基，不涉及链的断裂与连接。"},
+  {ch:12,sch:"厦门大学",src:"2025",q:"酶的化学修饰调节中最常见的方式是",o:["磷酸化与去磷酸化","乙酰化","甲基化","腺苷化"],a:0,e:"【厦门大学 2025 年真题（回忆版）】蛋白激酶催化 ATP 的 γ-磷酸基转移到酶蛋白的 Ser、Thr、Tyr 残基上，磷酸酶水解去除，两种状态活性不同，且经级联放大效率极高，是共价修饰调节最常见的形式。"},
+  {ch:27,sch:"厦门大学",src:"2025",q:"糖原分解时，首先生成的产物是",o:["6-磷酸葡萄糖","游离葡萄糖","UDP-葡萄糖","1-磷酸葡萄糖"],a:3,e:"【厦门大学 2025 年真题（回忆版）】糖原磷酸化酶磷酸解 α-1,4 糖苷键，直接生成 1-磷酸葡萄糖，再经磷酸葡萄糖变位酶转为 6-磷酸葡萄糖。只有肝、肾含葡萄糖-6-磷酸酶，能把 6-磷酸葡萄糖水解为游离葡萄糖释放入血；肌肉缺乏此酶，糖原只供自身使用。"},
+  {ch:4,sch:"厦门大学",src:"2025",q:"严重营养不良患者出现水肿，其主要原因是",o:["血浆清蛋白含量过低，血浆胶体渗透压下降","血浆球蛋白升高","血糖过低","血脂过高"],a:0,e:"【厦门大学 2025 年真题（回忆版）】血浆清蛋白是维持血浆胶体渗透压的主要成分（占胶渗压约 80%）。营养不良使清蛋白合成不足，血浆胶渗压下降，水分由血管内向组织间隙转移，形成营养性水肿。"},
+  {ch:30,sch:"厦门大学",src:"2025",q:"血浆脂蛋白中胆固醇含量最高的是",o:["乳糜微粒","VLDL","LDL","HDL"],a:2,e:"【厦门大学 2025 年真题（回忆版）】LDL 由 VLDL 经 IDL 转变而来，富含胆固醇酯（约占其脂质的 50%），负责把胆固醇运往肝外组织，被称为“坏胆固醇”；HDL 蛋白比例最高、密度最大，参与胆固醇逆向转运。"},
+];
+
+/* ============ 基础工具 ============ */
+var CHMAP = {};
+CHAPTERS.forEach(function(c){ CHMAP[c.n] = c; });
+
+QUESTIONS.forEach(function(q, i){
+  q.id = i + 1;
+  var shift = q.src ? 0 : q.id % 4;
+  if(shift){
+    var old = q.o.slice();
+    q.o = [0,1,2,3].map(function(j){ return old[(j - shift + 4) % 4]; });
+    q.a = (q.a + shift) % 4;
+  }
+});
+
+var KEY = "bc_quiz_yangrongwu_v1";
+var store = (function(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      return { answered: o.answered || {}, wrong: Array.isArray(o.wrong) ? o.wrong : [] };
+    }
+  }catch(e){}
+  return { answered: {}, wrong: [] };
+})();
+
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){}
+}
+function getQ(id){ return QUESTIONS[id - 1]; }
+function isWrong(id){ return store.wrong.indexOf(id) > -1; }
+function addWrong(id){ if(!isWrong(id)){ store.wrong.push(id); } }
+function removeWrong(id){
+  var i = store.wrong.indexOf(id);
+  if(i > -1) store.wrong.splice(i, 1);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+var LETTER = ["A","B","C","D"];
+
+/* ============ 状态 ============ */
+var state = {
+  view: "practice",
+  mode: "chapter",
+  chapter: 0,
+  school: "",
+  order: "seq",
+  queue: [],
+  pos: 0
+};
+
+/* ============ 队列 ============ */
+function buildQueue(){
+  var list;
+  if(state.mode === "wrong"){
+    list = QUESTIONS.filter(function(q){ return isWrong(q.id); });
+  }else if(state.mode === "real"){
+    list = QUESTIONS.filter(function(q){ return !!q.src; });
+  }else if(state.mode === "school"){
+    list = QUESTIONS.filter(function(q){ return q.sch === state.school; });
+  }else{
+    list = QUESTIONS.filter(function(q){ return state.chapter === 0 || q.ch === state.chapter; });
+  }
+  if(state.order === "random" && state.mode !== "wrong"){
+    list = list.slice();
+    for(var i = list.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+  }
+  state.queue = list.map(function(q){ return q.id; });
+  var idx = -1;
+  for(var k = 0; k < state.queue.length; k++){
+    if(store.answered[state.queue[k]] === undefined){ idx = k; break; }
+  }
+  state.pos = idx < 0 ? 0 : idx;
+}
+
+function currentQ(){
+  if(!state.queue.length) return null;
+  return getQ(state.queue[state.pos]);
+}
+
+/* ============ 统计 ============ */
+function overall(){
+  var done = 0, right = 0;
+  QUESTIONS.forEach(function(q){
+    var v = store.answered[q.id];
+    if(v !== undefined){ done++; if(v === q.a) right++; }
+  });
+  return { done: done, right: right, total: QUESTIONS.length, acc: done ? Math.round(right / done * 100) : 0 };
+}
+function chStat(n){
+  var d = 0, r = 0, t = 0;
+  QUESTIONS.forEach(function(q){
+    if(q.ch !== n) return;
+    t++;
+    var v = store.answered[q.id];
+    if(v !== undefined){ d++; if(v === q.a) r++; }
+  });
+  return { total: t, done: d, right: r };
+}
+
+/* ============ 侧栏 ============ */
+function renderSide(){
+  var html = "";
+  PARTS.forEach(function(p){
+    html += '<div class="part">' + esc(p.name) + "</div>";
+    for(var n = p.from; n <= p.to; n++){
+      var c = CHMAP[n]; if(!c) continue;
+      var st = chStat(n);
+      var cls = "ch" + (state.mode === "chapter" && state.chapter === n ? " on" : "") + (st.done === st.total ? " done" : "");
+      html += '<button class="' + cls + '" data-ch="' + n + '">' +
+                '<span class="n">' + n + "</span>" +
+                '<span class="t">' + esc(c.t) + "</span>" +
+                '<span class="c">' + st.done + "/" + st.total + "</span>" +
+              "</button>";
+    }
+  });
+  document.getElementById("chList").innerHTML = html;
+
+  var schools = [];
+  QUESTIONS.forEach(function(q){ if(q.sch && schools.indexOf(q.sch) === -1) schools.push(q.sch); });
+  var sh = "";
+  if(schools.length){
+    sh += '<div class="part">按院校</div>';
+    schools.forEach(function(sc){
+      var list = QUESTIONS.filter(function(q){ return q.sch === sc; });
+      var dn = list.filter(function(q){ return store.answered[q.id] !== undefined; }).length;
+      var on = state.mode === "school" && state.school === sc;
+      sh += '<button class="sch' + (on ? " on" : "") + (dn === list.length ? " done" : "") + '" data-school="' + esc(sc) + '">' +
+              '<span class="t">' + esc(sc) + "</span>" +
+              '<span class="c">' + dn + "/" + list.length + "</span>" +
+            "</button>";
+    });
+  }
+  document.getElementById("schList").innerHTML = sh;
+
+  var allBtn = document.getElementById("allBtn");
+  allBtn.classList.toggle("on", state.mode === "chapter" && state.chapter === 0);
+  document.getElementById("allCount").textContent = QUESTIONS.length + " 题";
+  var realBtn = document.getElementById("realBtn");
+  realBtn.classList.toggle("on", state.mode === "real");
+  document.getElementById("realCount").textContent = QUESTIONS.filter(function(q){ return !!q.src; }).length + " 题";
+  document.getElementById("footTotal").textContent = QUESTIONS.length;
+
+  var o = overall();
+  document.getElementById("miniStats").innerHTML =
+    '<div class="mini"><b>' + o.done + "/" + o.total + "</b><i>已答</i></div>" +
+    '<div class="mini"><b>' + o.acc + "%</b><i>正确率</i></div>" +
+    '<div class="mini"><b>' + store.wrong.length + "</b><i>错题</i></div>";
+}
+
+/* ============ 练习视图 ============ */
+function renderPractice(){
+  var panel = document.getElementById("panel");
+  var q = currentQ();
+
+  if(!q){
+    panel.innerHTML =
+      '<div class="empty"><div class="big">' + (state.mode === "wrong" ? "错题本是空的" : "这一章没有题目") + "</div>" +
+      '<p>换个章节，或者去其他视图看看。</p></div>';
+    return;
+  }
+
+  var total = state.queue.length;
+  var doneInQueue = state.queue.filter(function(id){ return store.answered[id] !== undefined; }).length;
+  var pct = total ? Math.round(doneInQueue / total * 100) : 0;
+  var ch = CHMAP[q.ch];
+  var picked = store.answered[q.id];
+  var answered = picked !== undefined;
+
+  var head = '<div class="bar">' +
+    '<span class="chip">' + (state.mode === "wrong" ? "错题重做" : state.mode === "real" ? "名校真题" : state.mode === "school" ? state.school + " 真题" : (state.chapter === 0 ? "全部章节" : "第 " + q.ch + " 章")) + "</span>" +
+    "<span>第 " + q.ch + " 章 · " + esc(ch.t) + "</span>" +
+    '<span class="spacer"></span>' +
+    "<span>" + (state.pos + 1) + " / " + total + "</span>" +
+    '<button class="btn ghost" id="orderBtn">' + (state.order === "seq" ? "顺序" : "随机") + "</button>" +
+  "</div>" +
+  '<div class="progress"><i style="width:' + pct + '%"></i></div>';
+
+  var opts = "";
+  q.o.forEach(function(text, i){
+    var cls = "opt";
+    if(answered){
+      if(i === q.a) cls += " correct";
+      else if(i === picked) cls += " wrong";
+      else cls += " mute";
+    }
+    opts += '<li><button class="' + cls + '" data-opt="' + i + '"' + (answered ? " disabled" : "") + ">" +
+              '<span class="badge">' + LETTER[i] + "</span>" +
+              '<span class="txt">' + esc(text) + "</span>" +
+            "</button></li>";
+  });
+
+  var explain = "";
+  if(answered){
+    var ok = picked === q.a;
+    explain = '<div class="explain">' +
+      '<div class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "✓ 回答正确" : "✕ 回答错误，已收入错题本") + "</div>" +
+      '<p class="ansline"><b>正确答案：</b>' + LETTER[q.a] + "．" + esc(q.o[q.a]) +
+        (ok ? "" : "<br><b>你的选择：</b>" + LETTER[picked] + "．" + esc(q.o[picked])) + "</p>" +
+      "<p><b>解析：</b>" + esc(q.e) + "</p>" +
+    "</div>";
+  }
+
+  var body = '<div class="qcard">' +
+    '<div class="qhead"><span class="qno">QUESTION ' + q.id + "</span>" +
+      '<span class="qtag">第 ' + q.ch + " 章</span>" +
+      (q.src ? '<span class="qtag real">真题 · ' + esc(q.sch || "湖南大学") + " " + q.src + " 年</span>" : "") +
+      (isWrong(q.id) ? '<span class="qtag" style="color:#b3423a;background:#fbeceb">错题</span>' : "") +
+    "</div>" +
+    '<p class="qtext">' + esc(q.q) + "</p>" +
+    '<ul class="opts">' + opts + "</ul>" +
+    explain +
+    '<div class="qnav">' +
+      '<button class="btn" id="prevBtn"' + (state.pos === 0 ? " disabled" : "") + ">← 上一题</button>" +
+      '<button class="btn" id="nextBtn"' + (state.pos >= total - 1 ? " disabled" : "") + ">下一题 →</button>" +
+      '<span class="spacer"></span>' +
+      (isWrong(q.id) ? '<button class="btn danger" id="rmBtn">移出错题本</button>' : "") +
+    "</div>" +
+  "</div>" +
+  '<div class="hint">快捷键：<span class="kbd">A</span><span class="kbd">B</span><span class="kbd">C</span><span class="kbd">D</span> 或 <span class="kbd">1</span>–<span class="kbd">4</span> 选择答案，<span class="kbd">←</span><span class="kbd">→</span> 切换题目</div>';
+
+  var sheet = '<div class="sheet"><h3>答题卡 · ' + doneInQueue + "/" + total + '</h3><div class="grid">';
+  state.queue.forEach(function(id, i){
+    var qq = getQ(id);
+    var v = store.answered[id];
+    var cls = "sq";
+    if(v !== undefined) cls += (v === qq.a ? " ok" : " no");
+    if(i === state.pos) cls += " cur";
+    sheet += '<button class="' + cls + '" data-jump="' + i + '">' + (i + 1) + "</button>";
+  });
+  sheet += "</div></div>";
+
+  panel.innerHTML = head + body + sheet;
+}
+
+/* ============ 错题本视图 ============ */
+function renderWrong(){
+  var panel = document.getElementById("panel");
+  var ids = store.wrong.slice().sort(function(a, b){ return a - b; });
+
+  var bar = '<div class="bar"><span class="chip">错题本</span>' +
+    "<span>共 " + ids.length + " 题 · 答错后自动收录</span>" +
+    '<span class="spacer"></span>' +
+    (ids.length ? '<button class="btn primary" id="redoBtn">开始重做</button><button class="btn danger" id="clearBtn">清空错题本</button>' : "") +
+  "</div>";
+
+  if(!ids.length){
+    panel.innerHTML = bar +
+      '<div class="empty"><div class="big">还没有错题</div><p>练习时答错的题目会自动出现在这里，方便集中复习。</p></div>';
+    return;
+  }
+
+  var html = "";
+  ids.forEach(function(id){
+    var q = getQ(id);
+    var picked = store.answered[id];
+    html += '<div class="wcard">' +
+      '<div class="wmeta"><span class="qno" style="font-family:var(--serif);color:var(--jade);font-weight:700">Q' + q.id + "</span>" +
+        '<span class="qtag">第 ' + q.ch + " 章 · " + esc(CHMAP[q.ch].t) + "</span>" +
+        (q.src ? '<span class="qtag real">真题 · ' + esc(q.sch || "湖南大学") + " " + q.src + " 年</span>" : "") + "</div>" +
+      '<p class="qtext">' + esc(q.q) + "</p>" +
+      (picked !== undefined ? '<div class="wrow mine"><span class="lab">你的选择</span>' + LETTER[picked] + "．" + esc(q.o[picked]) + "</div>" : "") +
+      '<div class="wrow right"><span class="lab">正确答案</span>' + LETTER[q.a] + "．" + esc(q.o[q.a]) + "</div>" +
+      '<div class="wexp">' + esc(q.e) + "</div>" +
+      '<div class="wfoot"><button class="btn" data-single="' + q.id + '">单独重做</button>' +
+        '<button class="btn ghost" data-remove="' + q.id + '">移出</button></div>' +
+    "</div>";
+  });
+  panel.innerHTML = bar + html;
+}
+
+/* ============ 统计视图 ============ */
+function renderStats(){
+  var o = overall();
+  var panel = document.getElementById("panel");
+  var html = '<div class="bar"><span class="chip">学习统计</span><span>数据保存在本机浏览器</span></div>' +
+    '<div class="statgrid">' +
+      '<div class="stat"><b>' + o.total + "</b><i>题库总题数</i></div>" +
+      '<div class="stat"><b>' + o.done + "</b><i>已作答</i></div>" +
+      '<div class="stat"><b>' + o.acc + "%</b><i>总体正确率</i></div>" +
+      '<div class="stat"><b>' + store.wrong.length + "</b><i>错题本</i></div>" +
+      '<div class="stat"><b>' + QUESTIONS.filter(function(q){ return !!q.src; }).length + "</b><i>名校真题</i></div>" +
+    "</div>";
+
+  var schs = [];
+  QUESTIONS.forEach(function(q){ if(q.sch && schs.indexOf(q.sch) === -1) schs.push(q.sch); });
+  if(schs.length){
+    html += '<div class="sectitle">真题 · 按院校</div>';
+    schs.forEach(function(sc){
+      var list = QUESTIONS.filter(function(q){ return q.sch === sc; });
+      var dn = 0, rt = 0;
+      list.forEach(function(q){
+        var v = store.answered[q.id];
+        if(v !== undefined){ dn++; if(v === q.a) rt++; }
+      });
+      var acc = dn ? Math.round(rt / dn * 100) : 0;
+      var ys = [];
+      list.forEach(function(q){ if(ys.indexOf(q.src) === -1) ys.push(q.src); });
+      var years = ys.join("/") + " 年";
+      html += '<div class="srow">' +
+        '<div class="nm"><em>真题</em>' + esc(sc) + "（" + years + "）</div>" +
+        '<div class="vv">' + dn + "/" + list.length + " · " + acc + "%</div>" +
+        '<div class="track"><i style="width:' + acc + '%"></i></div>' +
+      "</div>";
+    });
+  }
+
+  PARTS.forEach(function(p){
+    html += '<div class="sectitle">' + esc(p.name) + "</div>";
+    for(var n = p.from; n <= p.to; n++){
+      var st = chStat(n);
+      var acc = st.done ? Math.round(st.right / st.done * 100) : 0;
+      html += '<div class="srow">' +
+        '<div class="nm"><em>' + n + "</em>" + esc(CHMAP[n].t) + "</div>" +
+        '<div class="vv">' + st.done + "/" + st.total + " · " + acc + "%</div>" +
+        '<div class="track"><i style="width:' + acc + '%"></i></div>' +
+      "</div>";
+    }
+  });
+  panel.innerHTML = html;
+}
+
+/* ============ 渲染入口 ============ */
+function render(){
+  renderSide();
+  if(state.view === "practice") renderPractice();
+  else if(state.view === "wrong") renderWrong();
+  else renderStats();
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.classList.toggle("on", t.getAttribute("data-view") === state.view);
+  });
+}
+
+/* ============ 交互 ============ */
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 1800);
+}
+
+function answer(i){
+  var q = currentQ();
+  if(!q) return;
+  if(store.answered[q.id] !== undefined) return;
+  store.answered[q.id] = i;
+  if(i !== q.a){
+    addWrong(q.id);
+    toast("答错了，已收入错题本");
+  }else if(state.mode === "wrong" && isWrong(q.id)){
+    removeWrong(q.id);
+    toast("答对了，已移出错题本");
+  }
+  save();
+  render();
+}
+
+function go(delta){
+  var next = state.pos + delta;
+  if(next < 0 || next >= state.queue.length) return;
+  state.pos = next;
+  render();
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest ? ev.target.closest("button") : null;
+  if(!t) return;
+
+  if(t.classList.contains("opt")){
+    var i = parseInt(t.getAttribute("data-opt"), 10);
+    if(!isNaN(i)) answer(i);
+    return;
+  }
+  if(t.classList.contains("sq")){
+    state.pos = parseInt(t.getAttribute("data-jump"), 10);
+    render();
+    return;
+  }
+  if(t.id === "prevBtn"){ go(-1); return; }
+  if(t.id === "nextBtn"){ go(1); return; }
+  if(t.id === "orderBtn"){
+    state.order = state.order === "seq" ? "random" : "seq";
+    buildQueue();
+    render();
+    return;
+  }
+  if(t.id === "rmBtn"){
+    var q = currentQ();
+    if(q){ removeWrong(q.id); save(); toast("已移出错题本"); render(); }
+    return;
+  }
+  if(t.getAttribute("data-school")){
+    state.mode = "school";
+    state.school = t.getAttribute("data-school");
+    state.view = "practice";
+    buildQueue(); render();
+    return;
+  }
+  if(t.classList.contains("ch")){
+    state.mode = "chapter";
+    state.chapter = parseInt(t.getAttribute("data-ch"), 10);
+    state.view = "practice";
+    buildQueue(); render();
+    return;
+  }
+  if(t.id === "realBtn"){
+    state.mode = "real";
+    state.view = "practice";
+    buildQueue(); render();
+    return;
+  }
+  if(t.id === "allBtn"){
+    state.mode = "chapter";
+    state.chapter = 0;
+    state.view = "practice";
+    buildQueue(); render();
+    return;
+  }
+  if(t.classList.contains("tab")){
+    state.view = t.getAttribute("data-view");
+    if(state.view === "practice"){
+      if(state.mode === "wrong") { /* 保留错题模式 */ }
+      else buildQueue();
+    }
+    render();
+    return;
+  }
+  if(t.id === "redoBtn" || t.id === "redoAllBtn"){
+    state.mode = "wrong";
+    state.view = "practice";
+    buildQueue(); render();
+    return;
+  }
+  if(t.id === "clearBtn"){
+    if(window.confirm("确定清空错题本吗？此操作不可撤销。")){
+      store.wrong = [];
+      save(); toast("错题本已清空"); render();
+    }
+    return;
+  }
+  if(t.id === "resetBtn"){
+    if(window.confirm("确定清空全部答题记录和错题本吗？此操作不可撤销。")){
+      store = { answered: {}, wrong: [] };
+      save();
+      state.mode = "chapter"; state.chapter = 0;
+      buildQueue(); render();
+      toast("记录已清空");
+    }
+    return;
+  }
+  if(t.hasAttribute("data-remove")){
+    removeWrong(parseInt(t.getAttribute("data-remove"), 10));
+    save(); render();
+    return;
+  }
+  if(t.hasAttribute("data-single")){
+    var id = parseInt(t.getAttribute("data-single"), 10);
+    state.mode = "wrong";
+    state.view = "practice";
+    state.queue = [id];
+    state.pos = 0;
+    render();
+    return;
+  }
+});
+
+document.addEventListener("keydown", function(ev){
+  if(state.view !== "practice") return;
+  if(ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  var k = ev.key;
+  var map = { "a":0, "b":1, "c":2, "d":3, "1":0, "2":1, "3":2, "4":3, "A":0, "B":1, "C":2, "D":3 };
+  if(map[k] !== undefined){ ev.preventDefault(); answer(map[k]); return; }
+  if(k === "ArrowLeft"){ ev.preventDefault(); go(-1); }
+  if(k === "ArrowRight"){ ev.preventDefault(); go(1); }
+});
+
+/* ============ 启动 ============ */
+buildQueue();
+render();
+})();
+</script>
+</body>
+</html>
